@@ -31,7 +31,7 @@ React+TypeScript+Javaでシステム開発を勉強するために、新規作�
 │　　　│　　│　　├─ java/com/example/　　　　　　　　　　　　　:バックエンド制御
 │　　　│　　│　　└─ resources/
 │　　　│　　│　　　　　└─ application.properties　　　　　　　:アプリケーション設定 (初回起動時のみspring.jpa.hibernate.ddl-auto=updateにする)
-│　　　│　　└─ test/　　　　　　　　　　　　　　　　　　　　　　:テストコード (今後作成予定)
+│　　　│　　└─ test/　　　　　　　　　　　　　　　　　　　　　　:テストコード
 │　　　├─ pom.xml　　　　　　　　　　　　　　　　　　　　　　　 :Mavenの構成
 │　　　└─ Dockerfile　　　　　　　　　　　　　　　　　　　　　　:バックエンド用Docker設計ファイル
 │

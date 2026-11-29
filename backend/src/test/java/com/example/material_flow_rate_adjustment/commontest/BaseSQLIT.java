@@ -5,7 +5,6 @@ import static org.assertj.core.api.Assertions.*;
 import java.lang.reflect.Field;
 import java.util.List;
 import java.util.Optional;
-import java.util.function.BiFunction;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.EntityManager;
@@ -13,14 +12,13 @@ import jakarta.persistence.EntityManager;
 import org.assertj.core.api.ThrowingConsumer;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.DisabledIf;
-import org.springframework.beans.BeanUtils;
 import org.springframework.core.annotation.AnnotatedElementUtils;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
-import org.springframework.util.ReflectionUtils;
 
+import com.example.material_flow_rate_adjustment.commontest.FieldUtils.TargetField;
 import com.example.material_flow_rate_adjustment.savedata.BaseId;
 
 public abstract class BaseSQLIT<T extends JpaRepository<U, Integer>, U extends BaseId> {
@@ -80,7 +78,9 @@ public abstract class BaseSQLIT<T extends JpaRepository<U, Integer>, U extends B
 	void validLength(String variableName) {
 		errorFail(variableName, () -> {
 			U entity = entity();
-			setValue(entity, variableName, (_, column) -> "i".repeat(column.length() + 1));
+			TargetField field = FieldUtils.findField(entity, variableName);
+			Column column = AnnotatedElementUtils.findMergedAnnotation(field.field(), Column.class);
+			FieldUtils.setValue(field, variableName, (_) -> "i".repeat(column.length() + 1));
 			assertThrowError(entity);
 		});
 	}
@@ -101,7 +101,7 @@ public abstract class BaseSQLIT<T extends JpaRepository<U, Integer>, U extends B
 	void validNotNull(String variableName) {
 		errorFail(variableName, () -> {
 			U entity = entity();
-			setValue(entity, variableName, (_, _) -> null);
+			FieldUtils.setValue(entity, variableName, (_) -> null);
 			assertThrowError(entity);
 		});
 	}
@@ -121,7 +121,7 @@ public abstract class BaseSQLIT<T extends JpaRepository<U, Integer>, U extends B
 	
 	void validBigDecimalParams(String variableName) {
 		errorFail(variableName, () -> {
-			Field field = ReflectionUtils.findField(entity().getClass(), variableName);
+			Field field = FieldUtils.findField(entity(), variableName).field();
 			Column column = AnnotatedElementUtils.findMergedAnnotation(field, Column.class);
 			assertThat(column.precision()).isGreaterThan(0);
 			assertThat(column.scale())
@@ -143,18 +143,9 @@ public abstract class BaseSQLIT<T extends JpaRepository<U, Integer>, U extends B
 		}
 	}
 	
-	void setValue(U entity, String variableName, BiFunction<Object, Column, Object> valueMethod) throws Exception {
-		Field field = ReflectionUtils.findField(entity.getClass(), variableName);
-		field.setAccessible(true);
-		Column column = AnnotatedElementUtils.findMergedAnnotation(field, Column.class);
-		BeanUtils.getPropertyDescriptor(entity.getClass(), variableName)
-				.getWriteMethod()
-				.invoke(entity, valueMethod.apply(field.get(entity), column));
-	}
-	
 	void assertThrowError(U entity) {
 		assertThatThrownBy(() -> {
-			repository().save(entity);
+			repository().saveAndFlush(entity);
 		}).isInstanceOf(DataIntegrityViolationException.class);
 	}
 }

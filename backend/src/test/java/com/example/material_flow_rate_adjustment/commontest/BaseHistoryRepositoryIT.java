@@ -60,10 +60,10 @@ extends BaseRepositoryIT<T, U>{
 	record TimeData(Integer id, LocalDateTime time) {}
 	
 	protected LocalDateTime minTime() {
-		return targetEnum()[0].getDate().atStartOfDay();
+		return targetEnum()[0].getCreatedDate().atStartOfDay();
 	}
 	
 	protected LocalDateTime maxTime() {
-		return targetEnum()[0].getDate().atTime(LocalTime.MAX);
+		return targetEnum()[0].getCreatedDate().atTime(LocalTime.MAX);
 	}
 }

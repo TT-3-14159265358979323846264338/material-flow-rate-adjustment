@@ -73,7 +73,7 @@ public abstract class BaseMainSQLIT<T extends JpaRepository<U, Integer>, U exten
 				if(i.equals(variableName)) {
 					continue;
 				}
-				setValue(entity, i, (value, _) -> (String) value + number);
+				FieldUtils.setValue(entity, i, value -> (String) value + number);
 			}
 			assertThrowError(entity);
 		});

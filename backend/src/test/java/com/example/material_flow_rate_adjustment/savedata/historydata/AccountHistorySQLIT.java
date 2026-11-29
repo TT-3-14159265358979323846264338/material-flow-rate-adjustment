@@ -1,12 +1,9 @@
 package com.example.material_flow_rate_adjustment.savedata.historydata;
 
-import static org.assertj.core.api.Assertions.*;
-
 import java.util.List;
 
 import jakarta.persistence.EntityManager;
 
-import org.assertj.core.api.ThrowingConsumer;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
@@ -36,24 +33,6 @@ class AccountHistorySQLIT extends BaseHistorySQLIT<AccountHistoryRepository, Acc
 	@Override
 	protected EntityManager entityManager() {
 		return entityManager;
-	}
-
-	@Override
-	protected ThrowingConsumer<AccountHistorySQL> assertLoad() {
-		return history -> {
-			assertThat(history.getOldLoginUser()).isEqualTo(DefaultAccountHistory.DUMMY_0.getOldLoginUser());
-			assertThat(history.getNewLoginUser()).isEqualTo(DefaultAccountHistory.DUMMY_0.getNewLoginUser());
-			assertThat(history.getOldDisplayedUser()).isEqualTo(DefaultAccountHistory.DUMMY_0.getOldDisplayedUser());
-			assertThat(history.getNewDisplayedUser()).isEqualTo(DefaultAccountHistory.DUMMY_0.getNewDisplayedUser());
-			assertThat(history.getOldRole()).isEqualTo(DefaultAccountHistory.DUMMY_0.getOldRole());
-			assertThat(history.getNewRole()).isEqualTo(DefaultAccountHistory.DUMMY_0.getNewRole());
-			assertThat(history.getTargetId()).isEqualTo(DefaultAccountHistory.DUMMY_0.getTargetId());
-			assertThat(history.getHasDeletedOld()).isEqualTo(DefaultAccountHistory.DUMMY_0.getHasDeletedOld());
-			assertThat(history.getHasDeletedNew()).isEqualTo(DefaultAccountHistory.DUMMY_0.getHasDeletedNew());
-			assertThat(history.getAction()).isEqualTo(DefaultAccountHistory.DUMMY_0.getAction());
-			assertThat(history.getActionId()).isEqualTo(DefaultAccountHistory.DUMMY_0.getActionId());
-			assertThat(history.getActionUser()).isEqualTo(DefaultAccountHistory.DUMMY_0.getActionUser());
-		};
 	}
 
 	@Override

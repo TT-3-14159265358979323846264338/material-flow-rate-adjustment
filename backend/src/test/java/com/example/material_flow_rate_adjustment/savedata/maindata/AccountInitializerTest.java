@@ -12,6 +12,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.mockito.junit.jupiter.MockitoSettings;
 import org.mockito.quality.Strictness;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 import com.example.material_flow_rate_adjustment.savedata.historydata.AccountHistoryRepository;
 import com.example.material_flow_rate_adjustment.savedata.historydata.AccountHistorySQL;
@@ -26,6 +27,9 @@ class AccountInitializerTest {
 	@Mock
 	private AccountHistoryRepository historyRepository;
 	
+	@Mock
+	private PasswordEncoder passwordEncoder;
+	
 	@InjectMocks
 	private AccountInitializer accountInitializer;
 	
@@ -37,6 +41,7 @@ class AccountInitializerTest {
 		ArgumentCaptor<AccountHistorySQL> historyCaptor = ArgumentCaptor.forClass(AccountHistorySQL.class);
 		doReturn(null).when(accountRepository).save(any());
 		doReturn(null).when(historyRepository).save(any());
+		doReturn("dummy").when(passwordEncoder).encode(any());
 		accountInitializer.initAdminAccount();
 		int count = hasSize? 0: 1;
 		verify(accountRepository, times(count)).save(accountCaptor.capture());

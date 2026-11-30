@@ -51,10 +51,6 @@ public abstract class BaseHistorySQLIT <T extends JpaRepository<U, Integer>, U e
 		U entity = saveTestData();
 		targetVariableName(this::grantNotUpdateVariableNameInHistory, "targetId", "hasDeletedOld", "hasDeletedNew", "action", "actionId", "actionUser")
 			.forEach(i -> update(entity, i));
-		repository().save(entity);
-		clear();
-		U result = repository().findById(entity.getId()).get();
-		assertLoad().accept(result);
 	}
 	
 	void update(U entity, String variableName) {
@@ -69,6 +65,10 @@ public abstract class BaseHistorySQLIT <T extends JpaRepository<U, Integer>, U e
 				default -> throw new Exception(variableName + "の型が設定されていません");
 			};
 			FieldUtils.setValue(field, variableName, valueMethod);
+			repository().save(entity);
+			clear();
+			U result = repository().findById(entity.getId()).get();
+			assertLoad().accept(result);
 		});
 	}
 	

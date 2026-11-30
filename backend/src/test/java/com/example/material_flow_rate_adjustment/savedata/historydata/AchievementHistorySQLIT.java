@@ -74,6 +74,7 @@ class AchievementHistorySQLIT extends BaseHistorySQLIT<AchievementHistoryReposit
 				"oldMonth",
 				"newMonth",
 				"newMonth",
+				"oldMaterialId",
 				"newMaterialId",
 				"oldName",
 				"newName",

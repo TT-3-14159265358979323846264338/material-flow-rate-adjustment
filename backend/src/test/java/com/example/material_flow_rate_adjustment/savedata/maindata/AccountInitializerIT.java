@@ -42,7 +42,7 @@ class AccountInitializerIT {
 			.singleElement()
 			.satisfies(i -> {
 				assertThat(i.getLoginUser()).isEqualTo(user);
-				assertThat(i.getPassword()).isEqualTo(passwordEncoder.encode(password));
+				assertThat(passwordEncoder.matches(password, i.getPassword())).isTrue();
 			});
 		assertThat(histories).singleElement();
 	}

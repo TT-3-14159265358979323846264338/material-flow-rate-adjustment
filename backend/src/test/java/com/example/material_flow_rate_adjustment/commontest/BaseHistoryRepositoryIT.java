@@ -33,7 +33,7 @@ extends BaseRepositoryIT<T, U>{
 	
 	@Test
 	@Transactional
-	void findByyCreatedDateBetween() {
+	void findByCreatedDateBetween() {
 		List<Integer> expected = savedIdBetween(saveTestData()).toList();
 		clear();
 		List<U> result = repository().findByCreatedDateBetween(minTime(), maxTime(), Sort.by(OrderSortEnum.DESCENDING.getOrderSort(), "id"));

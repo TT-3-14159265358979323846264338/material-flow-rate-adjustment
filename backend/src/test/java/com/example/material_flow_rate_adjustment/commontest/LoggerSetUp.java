@@ -12,12 +12,13 @@ import ch.qos.logback.core.read.ListAppender;
 
 public abstract class LoggerSetUp {
 	protected RuntimeException dummyError = new RuntimeException("dummy error");
-	ListAppender<ILoggingEvent> listAppender;
-	Logger logger;
+	private ListAppender<ILoggingEvent> listAppender;
+	private Logger logger;
+	
 	protected abstract Class<?> targetClass();
 	
 	@BeforeEach
-	void setUp() {
+	protected void setUp() {
 		listAppender = new ListAppender<>();
 		listAppender.start();
 		logger = (Logger) LoggerFactory.getLogger(targetClass());
@@ -26,7 +27,7 @@ public abstract class LoggerSetUp {
 	}
 	
 	@AfterEach
-	void tearDown() {
+	protected void tearDown() {
 		if (listAppender != null) {
 			logger.detachAppender(listAppender);
 			listAppender.stop();

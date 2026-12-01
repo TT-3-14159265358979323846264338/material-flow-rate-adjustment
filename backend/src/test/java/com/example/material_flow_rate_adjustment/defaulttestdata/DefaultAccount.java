@@ -1,5 +1,7 @@
 package com.example.material_flow_rate_adjustment.defaulttestdata;
 
+import org.springframework.security.crypto.password.PasswordEncoder;
+
 import com.example.material_flow_rate_adjustment.savedata.maindata.AccountRole;
 import com.example.material_flow_rate_adjustment.savedata.maindata.AccountSQL;
 
@@ -29,6 +31,16 @@ public enum DefaultAccount implements BaseSQLNoJoinColumn<AccountSQL>{
 	public AccountSQL getSQL() {
 		return AccountSQL.builder()
 						.password(password)
+						.loginUser(loginUser)
+						.displayedUser(displayedUser)
+						.role(role)
+						.hasDeleted(hasDeleted)
+						.build();
+	}
+	
+	public AccountSQL getSQLEncodePass(PasswordEncoder passwordEncoder) {
+		return AccountSQL.builder()
+						.password(passwordEncoder.encode(password))
 						.loginUser(loginUser)
 						.displayedUser(displayedUser)
 						.role(role)

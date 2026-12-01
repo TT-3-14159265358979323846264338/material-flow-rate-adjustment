@@ -9,6 +9,9 @@ import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.test.context.ActiveProfiles;
 
+import com.example.material_flow_rate_adjustment.logindata.FindAccount;
+import com.example.material_flow_rate_adjustment.logindata.LoginController;
+import com.example.material_flow_rate_adjustment.logindata.NotFindComponent;
 import com.example.material_flow_rate_adjustment.logindata.RequestFilter;
 import com.example.material_flow_rate_adjustment.logindata.TokenProvider;
 import com.example.material_flow_rate_adjustment.savedata.historydata.AccountHistoryRepository;
@@ -32,6 +35,15 @@ import com.example.material_flow_rate_adjustment.scheduledtask.ScheduledTask;
 class BeanIT {
 	@Autowired
 	private Config config;
+	
+	@Autowired
+	private LoginController loginController;
+	
+	@Autowired
+	private FindAccount findAccount;
+	
+	@Autowired
+	private NotFindComponent notFindComponent;
 	
 	@Autowired
 	private RequestFilter requestFilter;
@@ -92,6 +104,9 @@ class BeanIT {
 	
 	@Test
 	void existsBean() {
+		assertThat(loginController).isNotNull();
+		assertThat(findAccount).isNotNull();
+		assertThat(notFindComponent).isNotNull();
 		assertThat(requestFilter).isNotNull();
 		assertThat(tokenProvider).isNotNull();
 		assertThat(config).isNotNull();

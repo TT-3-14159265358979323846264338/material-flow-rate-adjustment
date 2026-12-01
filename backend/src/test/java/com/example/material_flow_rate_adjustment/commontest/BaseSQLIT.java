@@ -7,7 +7,6 @@ import java.util.List;
 import java.util.Optional;
 
 import jakarta.persistence.Column;
-import jakarta.persistence.EntityManager;
 
 import org.assertj.core.api.ThrowingConsumer;
 import org.junit.jupiter.api.Test;
@@ -21,18 +20,12 @@ import org.springframework.util.CollectionUtils;
 import com.example.material_flow_rate_adjustment.commontest.FieldUtils.TargetField;
 import com.example.material_flow_rate_adjustment.savedata.BaseId;
 
-public abstract class BaseSQLIT<T extends JpaRepository<U, Integer>, U extends BaseId> {
+public abstract class BaseSQLIT<T extends JpaRepository<U, Integer>, U extends BaseId> extends BaseManager{
 	protected abstract T repository();
 	protected abstract U entity();
-	protected abstract EntityManager entityManager();
 	
 	protected U saveTestData() {
 		return repository().save(entity());
-	}
-	
-	protected void clear() {
-		entityManager().flush();
-		entityManager().clear();
 	}
 	
 	protected abstract ThrowingConsumer<U> assertLoad();

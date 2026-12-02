@@ -2,6 +2,7 @@ package com.example.material_flow_rate_adjustment.authpage;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.Objects;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
@@ -137,21 +138,21 @@ public class UtilityService {
 			return;
 		}
 		BigDecimal allAchievement = allAchievementCalculation(plan);
-		if(plan.getAchievement().equals(allAchievement)) {
+		if(plan.getAchievement().compareTo(allAchievement) == 0) {
 			return;
 		}
 		correctPlan(plan, achievementHistory, allAchievement, loginAccount);
 	}
 	
 	boolean existsCorrect(AchievementHistorySQL achievementHistory) {
-		if(achievementHistory.getNewInspection().equals(Inspection.PASSED.name())) {
+		if(Objects.equals(achievementHistory.getNewInspection(), Inspection.PASSED.name())) {
 			return true;
 		}
-		if(achievementHistory.getOldInspection().equals(Inspection.PASSED.name()) && 
-				(achievementHistory.getNewInspection().equals(Inspection.FAILED.name()) || achievementHistory.getNewInspection().equals(Inspection.UNINSPECTION.name()))) {
+		if(Objects.equals(achievementHistory.getOldInspection(), Inspection.PASSED.name()) && 
+				(Objects.equals(achievementHistory.getNewInspection(), Inspection.FAILED.name()) || Objects.equals(achievementHistory.getNewInspection(), Inspection.UNINSPECTION.name()))) {
 			return true;
 		}
-		return achievementHistory.getNewFlow() != null && achievementHistory.getOldInspection().equals(Inspection.PASSED.name());
+		return achievementHistory.getNewFlow() != null && Objects.equals(achievementHistory.getOldInspection(), Inspection.PASSED.name());
 	}
 	
 	BigDecimal allAchievementCalculation(MonthPlanSQL plan) {

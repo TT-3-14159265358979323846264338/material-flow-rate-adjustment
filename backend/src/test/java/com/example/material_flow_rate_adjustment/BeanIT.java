@@ -9,6 +9,9 @@ import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.test.context.ActiveProfiles;
 
+import com.example.material_flow_rate_adjustment.authpage.HistoryService;
+import com.example.material_flow_rate_adjustment.authpage.TransformService;
+import com.example.material_flow_rate_adjustment.authpage.UtilityService;
 import com.example.material_flow_rate_adjustment.logindata.FindAccount;
 import com.example.material_flow_rate_adjustment.logindata.LoginController;
 import com.example.material_flow_rate_adjustment.logindata.NotFindComponent;
@@ -102,6 +105,15 @@ class BeanIT {
 	@Autowired
 	private PlanHistoryRepository planHistoryRepository;
 	
+	@Autowired
+	private HistoryService historyService;
+	
+	@Autowired
+	private TransformService transformService;
+	
+	@Autowired
+	private UtilityService utilityService;
+	
 	@Test
 	void existsBean() {
 		assertThat(loginController).isNotNull();
@@ -127,5 +139,8 @@ class BeanIT {
 		assertThat(calendarHistoryRepository).isNotNull();
 		assertThat(materialHistoryRepository).isNotNull();
 		assertThat(planHistoryRepository).isNotNull();
+		assertThat(historyService).isNotNull();
+		assertThat(transformService).isNotNull();
+		assertThat(utilityService).isNotNull();
 	}
 }

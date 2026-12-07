@@ -141,7 +141,7 @@ public class UtilityService {
 		if(plan.getAchievement().compareTo(allAchievement) == 0) {
 			return;
 		}
-		correctPlan(plan, achievementHistory, allAchievement, loginAccount);
+		correctPlan(plan, allAchievement, loginAccount);
 	}
 	
 	boolean existsCorrect(AchievementHistorySQL achievementHistory) {
@@ -162,7 +162,7 @@ public class UtilityService {
 									.reduce(BigDecimal.ZERO, BigDecimal::add);
 	}
 	
-	void correctPlan(MonthPlanSQL plan, AchievementHistorySQL achievementHistory, BigDecimal allAchievement, AccountSQL loginAccount) {
+	void correctPlan(MonthPlanSQL plan, BigDecimal allAchievement, AccountSQL loginAccount) {
 		PlanHistorySQL planHistory = createPlanHistorySQL(plan);
 		plan.setAchievement(allAchievement);
 		setTargetId(plan, planHistory);

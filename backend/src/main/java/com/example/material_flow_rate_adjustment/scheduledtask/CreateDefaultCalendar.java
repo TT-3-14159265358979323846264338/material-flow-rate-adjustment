@@ -11,7 +11,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.example.material_flow_rate_adjustment.authpage.UtilityService;
+import com.example.material_flow_rate_adjustment.authpage.MaterialRepositoryService;
 import com.example.material_flow_rate_adjustment.savedata.historydata.BaseMaterialHistory;
 import com.example.material_flow_rate_adjustment.savedata.historydata.CalendarHistoryRepository;
 import com.example.material_flow_rate_adjustment.savedata.historydata.CalendarHistorySQL;
@@ -30,11 +30,11 @@ public class CreateDefaultCalendar {
 	private static final Account DEFAULT_ACCOUNT = new Account(-1, "システム自動");
 	private final CalendarRepository calendarRepository;
 	private final CalendarHistoryRepository calendarHistoryRepository;
-	private final UtilityService utility;
+	private final MaterialRepositoryService materialRepositoryService;
 	
 	@Transactional(propagation = Propagation.REQUIRES_NEW)
 	public void createCalendarRollback(int materialId, YearMonth targetMonth) {
-		MaterialSQL material = utility.getMaterialSQL(materialId);
+		MaterialSQL material = materialRepositoryService.getMaterialSQL(materialId);
 		createCalendar(material, targetMonth, null);
 	}
 	

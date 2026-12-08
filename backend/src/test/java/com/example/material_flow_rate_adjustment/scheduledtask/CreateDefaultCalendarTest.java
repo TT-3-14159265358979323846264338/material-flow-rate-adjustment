@@ -20,7 +20,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.mockito.junit.jupiter.MockitoSettings;
 import org.mockito.quality.Strictness;
 
-import com.example.material_flow_rate_adjustment.authpage.UtilityService;
+import com.example.material_flow_rate_adjustment.authpage.MaterialRepositoryService;
 import com.example.material_flow_rate_adjustment.defaulttestdata.BaseSQLJoinColumn;
 import com.example.material_flow_rate_adjustment.defaulttestdata.DefaultCalendar;
 import com.example.material_flow_rate_adjustment.savedata.historydata.BaseMaterialHistory;
@@ -43,7 +43,7 @@ class CreateDefaultCalendarTest {
 	private CalendarHistoryRepository calendarHistoryRepository;
 	
 	@Mock
-	private UtilityService utility;
+	private MaterialRepositoryService materialRepositoryService;
 	
 	@Spy
 	@InjectMocks
@@ -55,7 +55,7 @@ class CreateDefaultCalendarTest {
 	@Test
 	void callCreateCalendarExistsRollback() {
 		YearMonth mockYearMonth = mock(YearMonth.class);
-		doReturn(material).when(utility).getMaterialSQL(anyInt());
+		doReturn(material).when(materialRepositoryService).getMaterialSQL(anyInt());
 		ArgumentCaptor<MaterialSQL> materialCaptor = ArgumentCaptor.forClass(MaterialSQL.class);
 		ArgumentCaptor<YearMonth> yearMonthCaptor = ArgumentCaptor.forClass(YearMonth.class);
 		ArgumentCaptor<AccountSQL> accountCaptor = ArgumentCaptor.forClass(AccountSQL.class);

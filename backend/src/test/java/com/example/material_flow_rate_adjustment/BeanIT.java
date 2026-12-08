@@ -10,8 +10,13 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.test.context.ActiveProfiles;
 
 import com.example.material_flow_rate_adjustment.authpage.HistoryService;
+import com.example.material_flow_rate_adjustment.authpage.MaterialRepositoryService;
+import com.example.material_flow_rate_adjustment.authpage.MonthPlanRepositoryService;
 import com.example.material_flow_rate_adjustment.authpage.TransformService;
-import com.example.material_flow_rate_adjustment.authpage.UtilityService;
+import com.example.material_flow_rate_adjustment.authpage.AccountRepositoryService;
+import com.example.material_flow_rate_adjustment.authpage.AchievementRepositoryService;
+import com.example.material_flow_rate_adjustment.authpage.ChangeDataService;
+import com.example.material_flow_rate_adjustment.authpage.CorrectPlanAchievementService;
 import com.example.material_flow_rate_adjustment.logindata.FindAccount;
 import com.example.material_flow_rate_adjustment.logindata.LoginController;
 import com.example.material_flow_rate_adjustment.logindata.NotFindComponent;
@@ -112,7 +117,22 @@ class BeanIT {
 	private TransformService transformService;
 	
 	@Autowired
-	private UtilityService utilityService;
+	private ChangeDataService changeDataService;
+	
+	@Autowired
+	private CorrectPlanAchievementService correctPlanAchievementService;
+	
+	@Autowired
+	private AccountRepositoryService accountRepositoryService;
+	
+	@Autowired
+	private AchievementRepositoryService achievementRepositoryService;
+	
+	@Autowired
+	private MaterialRepositoryService materialRepositoryService;
+	
+	@Autowired
+	private MonthPlanRepositoryService monthPlanRepositoryService;
 	
 	@Test
 	void existsBean() {
@@ -141,6 +161,11 @@ class BeanIT {
 		assertThat(planHistoryRepository).isNotNull();
 		assertThat(historyService).isNotNull();
 		assertThat(transformService).isNotNull();
-		assertThat(utilityService).isNotNull();
+		assertThat(changeDataService).isNotNull();
+		assertThat(correctPlanAchievementService).isNotNull();
+		assertThat(accountRepositoryService).isNotNull();
+		assertThat(achievementRepositoryService).isNotNull();
+		assertThat(materialRepositoryService).isNotNull();
+		assertThat(monthPlanRepositoryService).isNotNull();
 	}
 }

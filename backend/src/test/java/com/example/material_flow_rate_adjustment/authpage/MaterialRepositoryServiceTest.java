@@ -1,0 +1,53 @@
+package com.example.material_flow_rate_adjustment.authpage;
+
+import static org.assertj.core.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.*;
+import static org.mockito.Mockito.*;
+
+import java.util.Optional;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import com.example.material_flow_rate_adjustment.errorhandling.DataBaseException;
+import com.example.material_flow_rate_adjustment.errorhandling.NotFindException;
+import com.example.material_flow_rate_adjustment.savedata.maindata.MaterialRepository;
+import com.example.material_flow_rate_adjustment.savedata.maindata.MaterialSQL;
+
+@ExtendWith(MockitoExtension.class)
+class MaterialRepositoryServiceTest {
+	@Mock
+	private MaterialRepository materialRepository;
+	
+	@InjectMocks
+	private MaterialRepositoryService materialRepositoryService;
+	
+	@Test
+	void findMaterial() {
+		MaterialSQL material = mock(MaterialSQL.class);
+		doReturn(Optional.ofNullable(material)).when(materialRepository).findById(any());
+		MaterialSQL result = materialRepositoryService.getMaterialSQL(0);
+		assertThat(result).isEqualTo(material);
+	}
+	
+	@Test
+	void notFindMaterial() {
+		doReturn(Optional.empty()).when(materialRepository).findById(any());
+		assertThatThrownBy(() -> materialRepositoryService.getMaterialSQL(0)).isInstanceOf(NotFindException.class);
+	}
+	
+	@Test
+	void findUniqueMaterial() {
+		doReturn(true).when(materialRepository).existsByNameAndDestinationAndHasDeletedFalse(any(), any());
+		assertThatThrownBy(() -> materialRepositoryService.validMaterial("dummy", "dummy")).isInstanceOf(DataBaseException.class);
+	}
+	
+	@Test
+	void notFindUniqueMaterial() {
+		doReturn(false).when(materialRepository).existsByNameAndDestinationAndHasDeletedFalse(any(), any());
+		assertThatCode(() -> materialRepositoryService.validMaterial("dummy", "dummy")).doesNotThrowAnyException();
+	}
+}

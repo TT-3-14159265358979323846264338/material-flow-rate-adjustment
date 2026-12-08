@@ -5,7 +5,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
 
-import com.example.material_flow_rate_adjustment.authpage.UtilityService;
+import com.example.material_flow_rate_adjustment.authpage.AccountRepositoryService;
 import com.example.material_flow_rate_adjustment.errorhandling.DataBaseException;
 import com.example.material_flow_rate_adjustment.savedata.maindata.AccountSQL;
 
@@ -14,12 +14,12 @@ import lombok.RequiredArgsConstructor;
 @Service
 @RequiredArgsConstructor
 public class CorrectPasswordService {
-	private final UtilityService utility;
 	private final PasswordEncoder passwordEncoder;
+	private final AccountRepositoryService accountRepositoryService;
 	
 	@Transactional
 	public String correctPassword(NewPass data, String loginUser) {
-		AccountSQL account = utility.getAccountSQL(loginUser);
+		AccountSQL account = accountRepositoryService.getAccountSQL(loginUser);
 		setPassword(account, data.oldPass(), data.newPass());
 		return "パスワードを変更しました";
 	}

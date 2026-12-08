@@ -5,7 +5,8 @@ import java.math.BigDecimal;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.example.material_flow_rate_adjustment.authpage.UtilityService;
+import com.example.material_flow_rate_adjustment.authpage.AccountRepositoryService;
+import com.example.material_flow_rate_adjustment.authpage.MaterialRepositoryService;
 import com.example.material_flow_rate_adjustment.savedata.historydata.HistoryEnum;
 import com.example.material_flow_rate_adjustment.savedata.historydata.MaterialHistoryRepository;
 import com.example.material_flow_rate_adjustment.savedata.historydata.MaterialHistorySQL;
@@ -21,13 +22,14 @@ import lombok.RequiredArgsConstructor;
 public class NewMaterialService {
 	private final MaterialRepository materialRepository;
 	private final MaterialHistoryRepository historyRepository;
-	private final UtilityService utility;
 	private final CreateAllDefaultCalendar createAllDefaultCalendar;
+	private final AccountRepositoryService accountRepositoryService;
+	private final MaterialRepositoryService materialRepositoryService;
 	
 	@Transactional
 	public String newMaterial(NewMaterial data, String loginUser){
-		utility.validMaterial(data.name(), data.destination());
-		AccountSQL account = utility.getAccountSQL(loginUser);
+		materialRepositoryService.validMaterial(data.name(), data.destination());
+		AccountSQL account = accountRepositoryService.getAccountSQL(loginUser);
 		MaterialSQL newMaterial = createMaterialSQL(data.name(), data.destination(), data.base(), data.unit());
 		materialRepository.save(newMaterial);
 		MaterialHistorySQL newHistory = createMaterialHistorySQL(newMaterial, account);

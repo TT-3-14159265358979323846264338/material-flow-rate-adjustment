@@ -10,8 +10,8 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.example.material_flow_rate_adjustment.authpage.MonthPlanRepositoryService;
 import com.example.material_flow_rate_adjustment.authpage.TransformService;
-import com.example.material_flow_rate_adjustment.authpage.UtilityService;
 import com.example.material_flow_rate_adjustment.savedata.maindata.AchievementRepository;
 import com.example.material_flow_rate_adjustment.savedata.maindata.AchievementSQL;
 import com.example.material_flow_rate_adjustment.savedata.maindata.CalendarRepository;
@@ -28,12 +28,12 @@ import lombok.RequiredArgsConstructor;
 public class GetAchievementService {
 	private final AchievementRepository achievementRepository;
 	private final CalendarRepository calendarRepository;
-	private final UtilityService utility;
 	private final TransformService transform;
+	private final MonthPlanRepositoryService monthPlanRepositoryService;
 	
 	@Transactional(readOnly = true)
 	public TotalAchievement getAchievement(int id){
-		MonthPlanSQL plan = utility.getMonthPlanSQL(id);
+		MonthPlanSQL plan = monthPlanRepositoryService.getMonthPlanSQL(id);
 		List<Achievement> allAchievement = achievementRepository.findByPlanAndHasDeletedFalse(plan)
 				.stream()
 				.map(this::createAchievement)

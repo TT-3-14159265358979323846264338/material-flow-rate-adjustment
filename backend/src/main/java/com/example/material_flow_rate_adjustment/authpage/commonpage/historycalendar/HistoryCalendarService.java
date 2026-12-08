@@ -40,7 +40,7 @@ public class HistoryCalendarService {
 				history.getHasDeletedNew(),
 				history.getAction(),
 				history.getActionUser(),
-				history.getDate());
+				history.getCreatedDate());
 	}
 	
 	record History(

@@ -7,7 +7,10 @@ import java.util.Optional;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.example.material_flow_rate_adjustment.authpage.UtilityService;
+import com.example.material_flow_rate_adjustment.authpage.AccountRepositoryService;
+import com.example.material_flow_rate_adjustment.authpage.CorrectPlanAchievementService;
+import com.example.material_flow_rate_adjustment.authpage.MonthPlanRepositoryService;
+import com.example.material_flow_rate_adjustment.authpage.ChangeDataService;
 import com.example.material_flow_rate_adjustment.savedata.historydata.PlanHistoryRepository;
 import com.example.material_flow_rate_adjustment.savedata.historydata.PlanHistorySQL;
 import com.example.material_flow_rate_adjustment.savedata.maindata.AccountSQL;
@@ -24,13 +27,16 @@ public class CorrectPlanService {
 	private final MonthPlanRepository monthPlanRepository;
 	private final MaterialRepository materialRepository;
 	private final PlanHistoryRepository historyRepository;
-	private final UtilityService utility;
+	private final ChangeDataService changeDataService;
+	private final AccountRepositoryService accountRepositoryService;
+	private final MonthPlanRepositoryService monthPlanRepositoryService;
+	private final CorrectPlanAchievementService correctPlanAchievementService;
 	
 	@Transactional
 	public String correctPlan(int id, CorrectPlanRecord data, String loginUser) {
-		AccountSQL account = utility.getAccountSQL(loginUser);
-		MonthPlanSQL plan = utility.getMonthPlanSQL(id);
-		PlanHistorySQL newHistory = utility.createPlanHistorySQL(plan);
+		AccountSQL account = accountRepositoryService.getAccountSQL(loginUser);
+		MonthPlanSQL plan = monthPlanRepositoryService.getMonthPlanSQL(id);
+		PlanHistorySQL newHistory = correctPlanAchievementService.createPlanHistorySQL(plan);
 		if(data.isDeleted()) {
 			delete(account, plan, newHistory);
 			return "計画情報を削除しました";
@@ -38,7 +44,7 @@ public class CorrectPlanService {
 		setMaterial(plan, newHistory, data.materialId());
 		setYear(plan, newHistory, data.year());
 		setMonth(plan, newHistory, data.month());
-		utility.notNullMethod(newHistory, () -> utility.validPlan(plan.getMaterial().getId(), plan.getYear(), plan.getMonth()));
+		changeDataService.notNullMethod(newHistory, () -> monthPlanRepositoryService.validPlan(plan.getMaterial().getId(), plan.getYear(), plan.getMonth()));
 		setFlow(plan, newHistory, data.flow());
 		saveData(account, plan, newHistory);
 		return "計画情報を修正しました";
@@ -53,7 +59,7 @@ public class CorrectPlanService {
 		if(material.equals(plan.getMaterial())) {
 			return;
 		}
-		utility.setTargetId(plan, newHistory);
+		changeDataService.setTargetId(plan, newHistory);
 		newHistory.setNewMaterialId(material.getId());
 		newHistory.setNewName(material.getName());
 		newHistory.setNewDestination(material.getDestination());
@@ -61,39 +67,39 @@ public class CorrectPlanService {
 	}
 	
 	void setYear(MonthPlanSQL plan, PlanHistorySQL newHistory, Integer year) {
-		if(utility.isNotChanged(plan.getYear(), year)) {
+		if(changeDataService.isNotChanged(plan.getYear(), year)) {
 			return;
 		}
-		utility.setTargetId(plan, newHistory);
+		changeDataService.setTargetId(plan, newHistory);
 		newHistory.setNewYear(year);
 		plan.setYear(year);
 		plan.setPlanDate(LocalDate.of(year, plan.getMonth(), 1));
 	}
 	
 	void setMonth(MonthPlanSQL plan, PlanHistorySQL newHistory, Integer month) {
-		if(utility.isNotChanged(plan.getMonth(), month)) {
+		if(changeDataService.isNotChanged(plan.getMonth(), month)) {
 			return;
 		}
-		utility.setTargetId(plan, newHistory);
+		changeDataService.setTargetId(plan, newHistory);
 		newHistory.setNewMonth(month);
 		plan.setMonth(month);
 		plan.setPlanDate(LocalDate.of(plan.getYear(), month, 1));
 	}
 	
 	void setFlow(MonthPlanSQL plan, PlanHistorySQL newHistory, BigDecimal flow) {
-		if(utility.isNotChanged(plan.getFlow(), flow)) {
+		if(changeDataService.isNotChanged(plan.getFlow(), flow)) {
 			return;
 		}
-		utility.setTargetId(plan, newHistory);
+		changeDataService.setTargetId(plan, newHistory);
 		newHistory.setNewFlow(flow);
 		plan.setFlow(flow);
 	}
 	
 	void saveData(AccountSQL account, MonthPlanSQL plan, PlanHistorySQL newHistory) {
-		utility.changeData(account, plan, monthPlanRepository, newHistory, historyRepository);
+		changeDataService.changeData(account, plan, monthPlanRepository, newHistory, historyRepository);
 	}
 	
 	void delete(AccountSQL account, MonthPlanSQL plan, PlanHistorySQL newHistory) {
-		utility.deleteData(account, plan, monthPlanRepository, newHistory, historyRepository);
+		changeDataService.deleteData(account, plan, monthPlanRepository, newHistory, historyRepository);
 	}
 }

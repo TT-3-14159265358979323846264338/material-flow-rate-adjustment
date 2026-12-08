@@ -4,7 +4,10 @@ import jakarta.transaction.Transactional;
 
 import org.springframework.stereotype.Service;
 
-import com.example.material_flow_rate_adjustment.authpage.UtilityService;
+import com.example.material_flow_rate_adjustment.authpage.AccountRepositoryService;
+import com.example.material_flow_rate_adjustment.authpage.AchievementRepositoryService;
+import com.example.material_flow_rate_adjustment.authpage.CorrectPlanAchievementService;
+import com.example.material_flow_rate_adjustment.authpage.MonthPlanRepositoryService;
 import com.example.material_flow_rate_adjustment.savedata.historydata.AchievementHistoryRepository;
 import com.example.material_flow_rate_adjustment.savedata.historydata.AchievementHistorySQL;
 import com.example.material_flow_rate_adjustment.savedata.historydata.BaseMaterialHistory;
@@ -22,18 +25,21 @@ import lombok.RequiredArgsConstructor;
 public class NewAchievementService {
 	private final AchievementRepository achievementRepository;
 	private final AchievementHistoryRepository historyRepository;
-	private final UtilityService utility;
+	private final AccountRepositoryService accountRepositoryService;
+	private final MonthPlanRepositoryService monthPlanRepositoryService;
+	private final AchievementRepositoryService achievementRepositoryService;
+	private final CorrectPlanAchievementService correctPlanAchievementService;
 	
 	@Transactional
 	public String newAchievement(NewAchievementRecord data, String loginUser) {
-		utility.validAchievement(data.lot(), data.date());
-		AccountSQL account = utility.getAccountSQL(loginUser);
-		MonthPlanSQL plan = utility.getMonthPlanSQL(data.plan());
+		achievementRepositoryService.validAchievement(data.lot(), data.date());
+		AccountSQL account = accountRepositoryService.getAccountSQL(loginUser);
+		MonthPlanSQL plan = monthPlanRepositoryService.getMonthPlanSQL(data.plan());
 		AchievementSQL newAchievement = createAchievementSQL(account.getDisplayedUser(), plan, data);
 		achievementRepository.save(newAchievement);
 		AchievementHistorySQL newHistory = createHistory(account, newAchievement);
 		historyRepository.save(newHistory);
-		utility.correctPlanAchievement(plan, newHistory, account);
+		correctPlanAchievementService.correctPlanAchievement(plan, newHistory, account);
 		return "新規実績を登録しました";
 	}
 	

@@ -8,7 +8,8 @@ import java.util.Optional;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.example.material_flow_rate_adjustment.authpage.UtilityService;
+import com.example.material_flow_rate_adjustment.authpage.AccountRepositoryService;
+import com.example.material_flow_rate_adjustment.authpage.MaterialRepositoryService;
 import com.example.material_flow_rate_adjustment.savedata.historydata.BaseMaterialHistory;
 import com.example.material_flow_rate_adjustment.savedata.historydata.CalendarHistoryRepository;
 import com.example.material_flow_rate_adjustment.savedata.historydata.CalendarHistorySQL;
@@ -26,12 +27,13 @@ import lombok.RequiredArgsConstructor;
 public class CorrectCalendarService {
 	private final CalendarRepository calendarRepository;
 	private final CalendarHistoryRepository calendarHistoryRepository;
-	private final UtilityService utility;
+	private final AccountRepositoryService accountRepositoryService;
+	private final MaterialRepositoryService materialRepositoryService;
 	
 	@Transactional
 	public String correctCalendar(CorrectCalendarRecord data, String loginUser) {
-		AccountSQL account = utility.getAccountSQL(loginUser);
-		MaterialSQL material = utility.getMaterialSQL(data.material());
+		AccountSQL account = accountRepositoryService.getAccountSQL(loginUser);
+		MaterialSQL material = materialRepositoryService.getMaterialSQL(data.material());
 		YearMonth targetMonth = YearMonth.of(data.year(), data.month());
 		List<CalendarSQL> existingCalendars = calendarRepository.findWithEntityGraphByHolidayBetweenAndMaterial(targetMonth.atDay(1), targetMonth.atEndOfMonth(), material);
 		List<Calendar> calendars = data.calendars().stream()

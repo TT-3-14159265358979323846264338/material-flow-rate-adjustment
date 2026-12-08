@@ -6,7 +6,9 @@ import java.time.LocalDate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.example.material_flow_rate_adjustment.authpage.UtilityService;
+import com.example.material_flow_rate_adjustment.authpage.AccountRepositoryService;
+import com.example.material_flow_rate_adjustment.authpage.MaterialRepositoryService;
+import com.example.material_flow_rate_adjustment.authpage.MonthPlanRepositoryService;
 import com.example.material_flow_rate_adjustment.savedata.historydata.BaseMaterialHistory;
 import com.example.material_flow_rate_adjustment.savedata.historydata.HistoryEnum;
 import com.example.material_flow_rate_adjustment.savedata.historydata.PlanHistoryRepository;
@@ -22,12 +24,14 @@ import lombok.RequiredArgsConstructor;
 public class NewPlanService {
 	private final MonthPlanRepository monthPlanRepository;
 	private final PlanHistoryRepository historyRepository;
-	private final UtilityService utility;
+	private final AccountRepositoryService accountRepositoryService;
+	private final MaterialRepositoryService materialRepositoryService;
+	private final MonthPlanRepositoryService monthPlanRepositoryService;
 	
 	@Transactional
 	public String newPlan(NewPlan newPlan, String loginUser){
-		utility.validPlan(newPlan.materialId(), newPlan.year(), newPlan.month());
-		MonthPlanSQL newMonthPlan = createPlan(utility.getMaterialSQL(newPlan.materialId()), newPlan.year(), newPlan.month(), newPlan.flow());
+		monthPlanRepositoryService.validPlan(newPlan.materialId(), newPlan.year(), newPlan.month());
+		MonthPlanSQL newMonthPlan = createPlan(materialRepositoryService.getMaterialSQL(newPlan.materialId()), newPlan.year(), newPlan.month(), newPlan.flow());
 		monthPlanRepository.save(newMonthPlan);
 		PlanHistorySQL newHistory = createNewHistory(newMonthPlan, loginUser);
 		historyRepository.save(newHistory);
@@ -66,7 +70,7 @@ public class NewPlanService {
 				.newRemaining(newMonthPlan.getRemaining())
 				.action(HistoryEnum.CREATE.name())
 				.actionId(Integer.parseInt(loginUser))
-				.actionUser(utility.getAccountSQL(loginUser).getDisplayedUser())
+				.actionUser(accountRepositoryService.getAccountSQL(loginUser).getDisplayedUser())
 				.hasDeletedNew(false)
 				.build();
 	}

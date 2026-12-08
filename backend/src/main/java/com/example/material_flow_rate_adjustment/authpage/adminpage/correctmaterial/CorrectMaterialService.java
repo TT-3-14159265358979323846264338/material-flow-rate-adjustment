@@ -6,7 +6,9 @@ import java.util.Objects;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.example.material_flow_rate_adjustment.authpage.UtilityService;
+import com.example.material_flow_rate_adjustment.authpage.AccountRepositoryService;
+import com.example.material_flow_rate_adjustment.authpage.MaterialRepositoryService;
+import com.example.material_flow_rate_adjustment.authpage.ChangeDataService;
 import com.example.material_flow_rate_adjustment.savedata.historydata.MaterialHistoryRepository;
 import com.example.material_flow_rate_adjustment.savedata.historydata.MaterialHistorySQL;
 import com.example.material_flow_rate_adjustment.savedata.maindata.AccountSQL;
@@ -20,12 +22,14 @@ import lombok.RequiredArgsConstructor;
 public class CorrectMaterialService {
 	private final MaterialRepository materialRepository;
 	private final MaterialHistoryRepository historyRepository;
-	private final UtilityService utility;
+	private final ChangeDataService changeDataService;
+	private final AccountRepositoryService accountRepositoryService;
+	private final MaterialRepositoryService materialRepositoryService;
 	
 	@Transactional
 	public String correctMaterial(int id, CorrectMaterialRecord data, String loginUser) {
-		AccountSQL account = utility.getAccountSQL(loginUser);
-		MaterialSQL material = utility.getMaterialSQL(id);
+		AccountSQL account = accountRepositoryService.getAccountSQL(loginUser);
+		MaterialSQL material = materialRepositoryService.getMaterialSQL(id);
 		MaterialHistorySQL newHistory = createHistorySQL(material);
 		if(data.isDeleted()) {
 			delete(account, material, newHistory);
@@ -33,7 +37,7 @@ public class CorrectMaterialService {
 		}
 		setName(material, newHistory, data.newName());
 		setDestination(material, newHistory, data.newDestination());
-		utility.notNullMethod(newHistory, () -> utility.validMaterial(material.getName(), material.getDestination()));
+		changeDataService.notNullMethod(newHistory, () -> materialRepositoryService.validMaterial(material.getName(), material.getDestination()));
 		setBase(material, newHistory, data.newBase());
 		setUnit(material, newHistory, data.newUnit());
 		saveData(account, material, newHistory);
@@ -51,19 +55,19 @@ public class CorrectMaterialService {
 	}
 	
 	void setName(MaterialSQL material, MaterialHistorySQL newHistory, String newName) {
-		if(utility.isNotChanged(material.getName(), newName)) {
+		if(changeDataService.isNotChanged(material.getName(), newName)) {
 			return;
 		}
-		utility.setTargetId(material, newHistory);
+		changeDataService.setTargetId(material, newHistory);
 		newHistory.setNewName(newName);
 		material.setName(newName);
 	}
 	
 	void setDestination(MaterialSQL material, MaterialHistorySQL newHistory, String destination) {
-		if(utility.isNotChanged(material.getDestination(), destination)) {
+		if(changeDataService.isNotChanged(material.getDestination(), destination)) {
 			return;
 		}
-		utility.setTargetId(material, newHistory);
+		changeDataService.setTargetId(material, newHistory);
 		newHistory.setNewDestination(destination);
 		material.setDestination(destination);
 	}
@@ -72,25 +76,25 @@ public class CorrectMaterialService {
 		if(Objects.equals(material.getBase(), base)) {
 			return;
 		}
-		utility.setTargetId(material, newHistory);
+		changeDataService.setTargetId(material, newHistory);
 		newHistory.setNewBase(base);
 		material.setBase(base);
 	}
 	
 	void setUnit(MaterialSQL material, MaterialHistorySQL newHistory, String unit) {
-		if(utility.isNotChanged(material.getUnit(), unit)) {
+		if(changeDataService.isNotChanged(material.getUnit(), unit)) {
 			return;
 		}
-		utility.setTargetId(material, newHistory);
+		changeDataService.setTargetId(material, newHistory);
 		newHistory.setNewUnit(unit);
 		material.setUnit(unit);
 	}
 	
 	void saveData(AccountSQL account, MaterialSQL material, MaterialHistorySQL newHistory) {
-		utility.changeData(account, material, materialRepository, newHistory, historyRepository);
+		changeDataService.changeData(account, material, materialRepository, newHistory, historyRepository);
 	}
 	
 	void delete(AccountSQL account, MaterialSQL material, MaterialHistorySQL newHistory) {
-		utility.deleteData(account, material, materialRepository, newHistory, historyRepository);
+		changeDataService.deleteData(account, material, materialRepository, newHistory, historyRepository);
 	}
 }

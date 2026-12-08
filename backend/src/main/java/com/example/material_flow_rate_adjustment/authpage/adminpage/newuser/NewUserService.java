@@ -4,7 +4,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.example.material_flow_rate_adjustment.authpage.UtilityService;
+import com.example.material_flow_rate_adjustment.authpage.AccountRepositoryService;
 import com.example.material_flow_rate_adjustment.savedata.historydata.AccountHistoryRepository;
 import com.example.material_flow_rate_adjustment.savedata.historydata.AccountHistorySQL;
 import com.example.material_flow_rate_adjustment.savedata.historydata.HistoryEnum;
@@ -20,12 +20,12 @@ public class NewUserService {
 	private final AccountRepository repository;
 	private final AccountHistoryRepository historyRepository;
 	private final PasswordEncoder passwordEncoder;
-	private final UtilityService utility;
+	private final AccountRepositoryService accountRepositoryService;
 	
 	@Transactional
 	public String newUser(NewUser data, String loginUser){
-		utility.validLoginUser(data.loginName());
-		utility.validDisplayedUser(data.displayedName());
+		accountRepositoryService.validLoginUser(data.loginName());
+		accountRepositoryService.validDisplayedUser(data.displayedName());
 		//初期パスワードはユーザーにしている。最終的にはランダム生成にする。
 		AccountSQL newAccount = createNewAccount(data.loginName(), data.displayedName(), data.loginName(), data.role());
 		repository.save(newAccount);
@@ -52,7 +52,7 @@ public class NewUserService {
 				.newRole(newAccount.getRole().name())
 				.action(HistoryEnum.CREATE.name())
 				.actionId(Integer.parseInt(loginUser))
-				.actionUser(utility.getAccountSQL(loginUser).getDisplayedUser())
+				.actionUser(accountRepositoryService.getAccountSQL(loginUser).getDisplayedUser())
 				.hasDeletedNew(false)
 				.build();
 	}

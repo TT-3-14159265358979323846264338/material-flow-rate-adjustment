@@ -6,7 +6,10 @@ import java.time.LocalDate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.example.material_flow_rate_adjustment.authpage.UtilityService;
+import com.example.material_flow_rate_adjustment.authpage.AccountRepositoryService;
+import com.example.material_flow_rate_adjustment.authpage.AchievementRepositoryService;
+import com.example.material_flow_rate_adjustment.authpage.CorrectPlanAchievementService;
+import com.example.material_flow_rate_adjustment.authpage.ChangeDataService;
 import com.example.material_flow_rate_adjustment.savedata.historydata.AchievementHistoryRepository;
 import com.example.material_flow_rate_adjustment.savedata.historydata.AchievementHistorySQL;
 import com.example.material_flow_rate_adjustment.savedata.historydata.BaseMaterialHistory;
@@ -23,12 +26,15 @@ import lombok.RequiredArgsConstructor;
 public class CorrectAchievementService {
 	private final AchievementRepository achievementRepository;
 	private final AchievementHistoryRepository historyRepository;
-	private final UtilityService utility;
+	private final ChangeDataService changeDataService;
+	private final AccountRepositoryService accountRepositoryService;
+	private final AchievementRepositoryService achievementRepositoryService;
+	private final CorrectPlanAchievementService correctPlanAchievementService;
 	
 	@Transactional
 	public String correctAchievement(int id, CorrectAchievementRecord data, String loginUser) {
-		AccountSQL account = utility.getAccountSQL(loginUser);
-		AchievementSQL achievement = utility.getAchievementSQL(id);
+		AccountSQL account = accountRepositoryService.getAccountSQL(loginUser);
+		AchievementSQL achievement = achievementRepositoryService.getAchievementSQL(id);
 		AchievementHistorySQL newHistory = createHistorySQL(achievement);
 		if(data.isDeleted()) {
 			delete(account, achievement, newHistory);
@@ -36,11 +42,11 @@ public class CorrectAchievementService {
 		}
 		setDate(achievement, newHistory, data.date());
 		setLot(achievement, newHistory, data.lot());
-		utility.notNullMethod(newHistory, () -> utility.validAchievement(achievement.getLot(), achievement.getDate()));
+		changeDataService.notNullMethod(newHistory, () -> achievementRepositoryService.validAchievement(achievement.getLot(), achievement.getDate()));
 		setFlow(achievement, newHistory, data.flow());
 		setInspection(achievement, newHistory, data.inspection());
 		saveData(account, achievement, newHistory);
-		utility.correctPlanAchievement(achievement.getPlan(), newHistory, account);
+		correctPlanAchievementService.correctPlanAchievement(achievement.getPlan(), newHistory, account);
 		return "実績を修正しました";
 	}
 	
@@ -66,46 +72,46 @@ public class CorrectAchievementService {
 	}
 	
 	void setDate(AchievementSQL achievement, AchievementHistorySQL newHistory, LocalDate date) {
-		if(utility.isNotChanged(achievement.getDate(), date)) {
+		if(changeDataService.isNotChanged(achievement.getDate(), date)) {
 			return;
 		}
-		utility.setTargetId(achievement, newHistory);
+		changeDataService.setTargetId(achievement, newHistory);
 		newHistory.setNewDate(date);
 		achievement.setDate(date);
 	}
 	
 	void setLot(AchievementSQL achievement, AchievementHistorySQL newHistory, String lot) {
-		if(utility.isNotChanged(achievement.getLot(), lot)) {
+		if(changeDataService.isNotChanged(achievement.getLot(), lot)) {
 			return;
 		}
-		utility.setTargetId(achievement, newHistory);
+		changeDataService.setTargetId(achievement, newHistory);
 		newHistory.setNewLot(lot);
 		achievement.setLot(lot);
 	}
 	
 	void setFlow(AchievementSQL achievement, AchievementHistorySQL newHistory, BigDecimal flow) {
-		if(utility.isNotChanged(achievement.getFlow(), flow)) {
+		if(changeDataService.isNotChanged(achievement.getFlow(), flow)) {
 			return;
 		}
-		utility.setTargetId(achievement, newHistory);
+		changeDataService.setTargetId(achievement, newHistory);
 		newHistory.setNewFlow(flow);
 		achievement.setFlow(flow);
 	}
 	
 	void setInspection(AchievementSQL achievement, AchievementHistorySQL newHistory, Inspection inspection) {
-		if(utility.isNotChanged(achievement.getInspection(), inspection)) {
+		if(changeDataService.isNotChanged(achievement.getInspection(), inspection)) {
 			return;
 		}
-		utility.setTargetId(achievement, newHistory);
+		changeDataService.setTargetId(achievement, newHistory);
 		newHistory.setNewInspection(inspection.name());
 		achievement.setInspection(inspection);
 	}
 	
 	void saveData(AccountSQL account, AchievementSQL achievement, AchievementHistorySQL newHistory) {
-		utility.changeData(account, achievement, achievementRepository, newHistory, historyRepository);
+		changeDataService.changeData(account, achievement, achievementRepository, newHistory, historyRepository);
 	}
 	
 	void delete(AccountSQL account, AchievementSQL achievement, AchievementHistorySQL newHistory) {
-		utility.deleteData(account, achievement, achievementRepository, newHistory, historyRepository);
+		changeDataService.deleteData(account, achievement, achievementRepository, newHistory, historyRepository);
 	}
 }

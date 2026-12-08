@@ -1,0 +1,202 @@
+package com.example.material_flow_rate_adjustment.authpage.adminpage.correctmaterial;
+
+import static org.mockito.Mockito.*;
+
+import java.math.BigDecimal;
+import java.util.stream.Stream;
+
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.mockito.junit.jupiter.MockitoSettings;
+import org.mockito.quality.Strictness;
+import org.springframework.test.util.ReflectionTestUtils;
+
+import com.example.material_flow_rate_adjustment.authpage.MaterialRepositoryService;
+import com.example.material_flow_rate_adjustment.commontest.BaseCorrectServiceTest;
+import com.example.material_flow_rate_adjustment.defaulttestdata.DefaultMaterial;
+import com.example.material_flow_rate_adjustment.savedata.historydata.HistoryEnum;
+import com.example.material_flow_rate_adjustment.savedata.historydata.MaterialHistoryRepository;
+import com.example.material_flow_rate_adjustment.savedata.historydata.MaterialHistorySQL;
+import com.example.material_flow_rate_adjustment.savedata.maindata.MaterialRepository;
+import com.example.material_flow_rate_adjustment.savedata.maindata.MaterialSQL;
+
+@ExtendWith(MockitoExtension.class)
+@MockitoSettings(strictness = Strictness.LENIENT)
+class CorrectMaterialServiceTest extends BaseCorrectServiceTest<MaterialSQL, MaterialRepository, MaterialHistorySQL, MaterialHistoryRepository>{
+	@Mock
+	private MaterialRepository materialRepository;
+	
+	@Mock
+	private MaterialHistoryRepository materialHistoryRepository;
+	
+	@Mock
+	private MaterialRepositoryService materialRepositoryService;
+	
+	@InjectMocks
+	private CorrectMaterialService correctMaterialService;
+	
+	@Override
+	protected MaterialRepository mainRepository() {
+		return materialRepository;
+	}
+
+	@Override
+	protected MaterialHistoryRepository historyRepository() {
+		return materialHistoryRepository;
+	}
+	
+	@ParameterizedTest
+	@MethodSource("notCorrectSource")
+	void notCorrectMaterial(MaterialSQL material, CorrectMaterialRecord data) {
+		doReturn(material).when(materialRepositoryService).getMaterialSQL(0);
+		assertNotChange(() -> correctMaterialService.correctMaterial(0, data, DUMMY_NAME));
+	}
+	
+	static Stream<Arguments> notCorrectSource(){
+		return Stream.of(
+				Arguments.of(defaultMaterial(DefaultMaterial.DUMMY_0), nullNotChangeRecord()),
+				Arguments.of(defaultMaterial(DefaultMaterial.DUMMY_0), brankNotChangeRecord()),
+				Arguments.of(defaultMaterial(DefaultMaterial.DUMMY_1), sameDataNotChangeRecord()));
+	}
+	
+	static CorrectMaterialRecord nullNotChangeRecord() {
+		return new CorrectMaterialRecord(null, null, null, null, false);
+	}
+	
+	static CorrectMaterialRecord brankNotChangeRecord() {
+		return new CorrectMaterialRecord("", "", null, "", false);
+	}
+	
+	static CorrectMaterialRecord sameDataNotChangeRecord() {
+		return new CorrectMaterialRecord(DefaultMaterial.DUMMY_1.getName(), 
+				DefaultMaterial.DUMMY_1.getDestination(), 
+				DefaultMaterial.DUMMY_1.getBase(), 
+				DefaultMaterial.DUMMY_1.getUnit(), 
+				false);
+	}
+	
+	@ParameterizedTest
+	@MethodSource("correctSource")
+	void correctMaterial(MaterialSQL material, CorrectMaterialRecord data, MaterialSQL expectedMain, MaterialHistorySQL expectedHistory) {
+		doReturn(material).when(materialRepositoryService).getMaterialSQL(0);
+		String result = correctMaterialService.correctMaterial(0, data, DUMMY_NAME);
+		assertComment(result);
+		assertCaptor(expectedMain, expectedHistory);
+	}
+	
+	static Stream<Arguments> correctSource(){
+		return Stream.of(
+				Arguments.of(defaultMaterial(DefaultMaterial.DUMMY_0), changeRecord(), changeExpectedMain(), changeExpectedHistory()),
+				Arguments.of(defaultMaterial(DefaultMaterial.DUMMY_0), deleteRecord(), deleteExpectedMain(), deleteExpectedHistory()),
+				Arguments.of(defaultMaterial(DefaultMaterial.DUMMY_1), nullableChangeRecord(), nullableChangeExpectedMain(), nullableChangeExpectedHistory()));
+	}
+	
+	static MaterialSQL defaultMaterial(DefaultMaterial defaultMaterial) {
+		MaterialSQL material = defaultMaterial.getSQL();
+		ReflectionTestUtils.setField(material, "id", 5);
+		return material;
+	}
+	
+	static CorrectMaterialRecord changeRecord() {
+		return new CorrectMaterialRecord("NN", "ND", new BigDecimal("20.05"), "NU", false);
+	}
+	
+	static MaterialSQL changeExpectedMain() {
+		return MaterialSQL.builder()
+				.id(5)
+				.name("NN")
+				.destination("ND")
+				.base(new BigDecimal("20.05"))
+				.unit("NU")
+				.hasDeleted(false)
+				.build();
+	}
+	
+	static MaterialHistorySQL changeExpectedHistory() {
+		DefaultMaterial defaultMaterial = DefaultMaterial.DUMMY_0;
+		MaterialSQL correctMatterial = changeExpectedMain();
+		return MaterialHistorySQL.builder()
+				.oldName(defaultMaterial.getName())
+				.newName(correctMatterial.getName())
+				.oldDestination(defaultMaterial.getDestination())
+				.newDestination(correctMatterial.getDestination())
+				.oldBase(defaultMaterial.getBase())
+				.newBase(correctMatterial.getBase())
+				.oldUnit(defaultMaterial.getUnit())
+				.newUnit(correctMatterial.getUnit())
+				.targetId(correctMatterial.getId())
+				.hasDeletedOld(defaultMaterial.isHasDeleted())
+				.action(HistoryEnum.CHANGE.name())
+				.actionId(DUMMY_ID)
+				.actionUser(DUMMY_ACCOUNT.getDisplayedUser())
+				.build();
+	}
+	
+	static CorrectMaterialRecord deleteRecord() {
+		return new CorrectMaterialRecord("NN", "ND", new BigDecimal("20.05"), "NU", true);
+	}
+	
+	static MaterialSQL deleteExpectedMain() {
+		return MaterialSQL.builder()
+				.id(5)
+				.name(DefaultMaterial.DUMMY_0.getName())
+				.destination(DefaultMaterial.DUMMY_0.getDestination())
+				.base(DefaultMaterial.DUMMY_0.getBase())
+				.unit(DefaultMaterial.DUMMY_0.getUnit())
+				.hasDeleted(true)
+				.build();
+	}
+	
+	static MaterialHistorySQL deleteExpectedHistory() {
+		DefaultMaterial defaultMaterial = DefaultMaterial.DUMMY_0;
+		return MaterialHistorySQL.builder()
+				.oldName(defaultMaterial.getName())
+				.oldDestination(defaultMaterial.getDestination())
+				.oldBase(defaultMaterial.getBase())
+				.oldUnit(defaultMaterial.getUnit())
+				.targetId(5)
+				.hasDeletedOld(false)
+				.hasDeletedNew(true)
+				.action(HistoryEnum.DELETE.name())
+				.actionId(DUMMY_ID)
+				.actionUser(DUMMY_ACCOUNT.getDisplayedUser())
+				.build();
+	}
+	
+	static CorrectMaterialRecord nullableChangeRecord() {
+		return new CorrectMaterialRecord(null, null, null, null, false);
+	}
+	
+	static MaterialSQL nullableChangeExpectedMain() {
+		return MaterialSQL.builder()
+				.id(5)
+				.name(DefaultMaterial.DUMMY_1.getName())
+				.destination(DefaultMaterial.DUMMY_1.getDestination())
+				.base(null)
+				.unit(DefaultMaterial.DUMMY_1.getUnit())
+				.hasDeleted(false)
+				.build();
+	}
+	
+	static MaterialHistorySQL nullableChangeExpectedHistory() {
+		DefaultMaterial defaultMaterial = DefaultMaterial.DUMMY_1;
+		MaterialSQL correctMatterial = nullableChangeExpectedMain();
+		return MaterialHistorySQL.builder()
+				.oldName(defaultMaterial.getName())
+				.oldDestination(defaultMaterial.getDestination())
+				.oldBase(defaultMaterial.getBase())
+				.newBase(correctMatterial.getBase())
+				.oldUnit(defaultMaterial.getUnit())
+				.targetId(correctMatterial.getId())
+				.hasDeletedOld(defaultMaterial.isHasDeleted())
+				.action(HistoryEnum.CHANGE.name())
+				.actionId(DUMMY_ID)
+				.actionUser(DUMMY_ACCOUNT.getDisplayedUser())
+				.build();
+	}
+}

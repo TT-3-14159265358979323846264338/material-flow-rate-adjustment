@@ -21,8 +21,10 @@ public class AchievementRepositoryService {
 		return achievementRepository.findWithEntityGraphById(id).orElseThrow(() -> new NotFindException("実績が見つかりません"));
 	}
 	
-	public void validAchievement(String lot, LocalDate date) {
-		if(achievementRepository.existsByLotAndDateBetweenAndHasDeletedFalse(lot, date.minusMonths(LOT_RANGE), date.plusMonths(LOT_RANGE))) {
+	public void validAchievement(String lot, LocalDate date, boolean hasChanged) {
+		//変更する時はcountByで自分自身が必ず見つかるので、countを1にしておく必要がある
+		int count = hasChanged? 1: 0;
+		if(count < achievementRepository.countByLotAndDateBetweenAndHasDeletedFalse(lot, date.minusMonths(LOT_RANGE), date.plusMonths(LOT_RANGE))) {
 			throw new DataBaseException("前後6ヶ月以内の同Lotは登録できません");
 		}
 	}

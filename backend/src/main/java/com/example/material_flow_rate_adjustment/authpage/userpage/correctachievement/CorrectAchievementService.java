@@ -42,7 +42,7 @@ public class CorrectAchievementService {
 		}
 		setDate(achievement, newHistory, data.date());
 		setLot(achievement, newHistory, data.lot());
-		changeDataService.notNullMethod(newHistory, () -> achievementRepositoryService.validAchievement(achievement.getLot(), achievement.getDate()));
+		changeDataService.notNullMethod(newHistory, () -> achievementRepositoryService.validAchievement(achievement.getLot(), achievement.getDate(), true));
 		setFlow(achievement, newHistory, data.flow());
 		setInspection(achievement, newHistory, data.inspection());
 		saveData(account, achievement, newHistory);

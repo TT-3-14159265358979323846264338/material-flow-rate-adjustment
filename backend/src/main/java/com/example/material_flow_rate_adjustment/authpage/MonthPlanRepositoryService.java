@@ -18,8 +18,10 @@ public class MonthPlanRepositoryService {
 		return monthPlanRepository.findWithEntityGraphById(id).orElseThrow(() -> new NotFindException("計画が見つかりません"));
 	}
 	
-	public void validPlan(int id, int year, int month) {
-		if(monthPlanRepository.existsByMaterial_IdAndYearAndMonthAndHasDeletedFalse(id, year, month)) {
+	public void validPlan(int id, int year, int month, boolean hasChanged) {
+		//変更する時はcountByで自分自身が必ず見つかるので、countを1にしておく必要がある
+		int count = hasChanged? 1: 0;
+		if(count < monthPlanRepository.countByMaterial_IdAndYearAndMonthAndHasDeletedFalse(id, year, month)) {
 			throw new DataBaseException("同計画は登録できません");
 		}
 	}

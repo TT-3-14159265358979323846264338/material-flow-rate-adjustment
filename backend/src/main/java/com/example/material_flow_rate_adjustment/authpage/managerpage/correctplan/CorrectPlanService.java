@@ -44,7 +44,7 @@ public class CorrectPlanService {
 		setMaterial(plan, newHistory, data.materialId());
 		setYear(plan, newHistory, data.year());
 		setMonth(plan, newHistory, data.month());
-		changeDataService.notNullMethod(newHistory, () -> monthPlanRepositoryService.validPlan(plan.getMaterial().getId(), plan.getYear(), plan.getMonth()));
+		changeDataService.notNullMethod(newHistory, () -> monthPlanRepositoryService.validPlan(plan.getMaterial().getId(), plan.getYear(), plan.getMonth(), true));
 		setFlow(plan, newHistory, data.flow());
 		saveData(account, plan, newHistory);
 		return "計画情報を修正しました";

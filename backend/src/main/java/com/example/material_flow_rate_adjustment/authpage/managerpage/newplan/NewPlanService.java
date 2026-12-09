@@ -30,7 +30,7 @@ public class NewPlanService {
 	
 	@Transactional
 	public String newPlan(NewPlan newPlan, String loginUser){
-		monthPlanRepositoryService.validPlan(newPlan.materialId(), newPlan.year(), newPlan.month());
+		monthPlanRepositoryService.validPlan(newPlan.materialId(), newPlan.year(), newPlan.month(), false);
 		MonthPlanSQL newMonthPlan = createPlan(materialRepositoryService.getMaterialSQL(newPlan.materialId()), newPlan.year(), newPlan.month(), newPlan.flow());
 		monthPlanRepository.save(newMonthPlan);
 		PlanHistorySQL newHistory = createNewHistory(newMonthPlan, loginUser);

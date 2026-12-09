@@ -32,7 +32,7 @@ public class NewAchievementService {
 	
 	@Transactional
 	public String newAchievement(NewAchievementRecord data, String loginUser) {
-		achievementRepositoryService.validAchievement(data.lot(), data.date());
+		achievementRepositoryService.validAchievement(data.lot(), data.date(), false);
 		AccountSQL account = accountRepositoryService.getAccountSQL(loginUser);
 		MonthPlanSQL plan = monthPlanRepositoryService.getMonthPlanSQL(data.plan());
 		AchievementSQL newAchievement = createAchievementSQL(account.getDisplayedUser(), plan, data);

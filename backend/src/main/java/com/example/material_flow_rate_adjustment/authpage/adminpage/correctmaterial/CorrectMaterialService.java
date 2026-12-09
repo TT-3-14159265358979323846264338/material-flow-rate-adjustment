@@ -37,7 +37,7 @@ public class CorrectMaterialService {
 		}
 		setName(material, newHistory, data.newName());
 		setDestination(material, newHistory, data.newDestination());
-		changeDataService.notNullMethod(newHistory, () -> materialRepositoryService.validMaterial(material.getName(), material.getDestination()));
+		changeDataService.notNullMethod(newHistory, () -> materialRepositoryService.validMaterial(material.getName(), material.getDestination(), true));
 		setBase(material, newHistory, data.newBase());
 		setUnit(material, newHistory, data.newUnit());
 		saveData(account, material, newHistory);

@@ -18,8 +18,10 @@ public class MaterialRepositoryService {
 		return materialRepository.findById(id).orElseThrow(() -> new NotFindException("製品が見つかりません"));
 	}
 	
-	public void validMaterial(String name, String destination) {
-		if(materialRepository.existsByNameAndDestinationAndHasDeletedFalse(name, destination)) {
+	public void validMaterial(String name, String destination, boolean hasChanged) {
+		//変更する時はcountByで自分自身が必ず見つかるので、countを1にしておく必要がある
+		int count = hasChanged? 1: 0;
+		if(count < materialRepository.countByNameAndDestinationAndHasDeletedFalse(name, destination)) {
 			throw new DataBaseException("同製品は登録できません");
 		}
 	}

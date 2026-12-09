@@ -28,7 +28,7 @@ public class NewMaterialService {
 	
 	@Transactional
 	public String newMaterial(NewMaterial data, String loginUser){
-		materialRepositoryService.validMaterial(data.name(), data.destination());
+		materialRepositoryService.validMaterial(data.name(), data.destination(), false);
 		AccountSQL account = accountRepositoryService.getAccountSQL(loginUser);
 		MaterialSQL newMaterial = createMaterialSQL(data.name(), data.destination(), data.base(), data.unit());
 		materialRepository.save(newMaterial);

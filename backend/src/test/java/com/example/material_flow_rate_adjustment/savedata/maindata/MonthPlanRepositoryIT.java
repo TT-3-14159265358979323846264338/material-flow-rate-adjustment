@@ -90,21 +90,21 @@ class MonthPlanRepositoryIT extends BaseMainRepositoryIT<MonthPlanRepository, Mo
 	@Transactional
 	void existsByMaterial_IdAndYearAndMonth() {
 		saveTestData();
-		boolean findResult = planRepository.existsByMaterial_IdAndYearAndMonthAndHasDeletedFalse(
+		int findResult = planRepository.countByMaterial_IdAndYearAndMonthAndHasDeletedFalse(
 												material.getId(), 
 												DefaultPlan.DUMMY_0.getYear(), 
 												DefaultPlan.DUMMY_0.getMonth());
-		boolean notFindData = planRepository.existsByMaterial_IdAndYearAndMonthAndHasDeletedFalse(
+		int notFindData = planRepository.countByMaterial_IdAndYearAndMonthAndHasDeletedFalse(
 												material.getId(), 
 												DefaultPlan.DUMMY_1.getYear(), 
 												DefaultPlan.DUMMY_2.getMonth());
-		boolean notFindDeleted = planRepository.existsByMaterial_IdAndYearAndMonthAndHasDeletedFalse(
+		int notFindDeleted = planRepository.countByMaterial_IdAndYearAndMonthAndHasDeletedFalse(
 													material.getId(), 
 													DefaultPlan.DUMMY_3.getYear(), 
 													DefaultPlan.DUMMY_3.getMonth());
-		assertThat(findResult).isTrue();
-		assertThat(notFindData).isFalse();
-		assertThat(notFindDeleted).isFalse();
+		assertThat(findResult).isEqualTo(1);
+		assertThat(notFindData).isEqualTo(0);
+		assertThat(notFindDeleted).isEqualTo(0);
 	}
 	
 	AbstractObjectAssert<?, MonthPlanSQL> assertLoad(Optional<MonthPlanSQL> result) {

@@ -29,12 +29,12 @@ class MaterialRepositoryIT extends BaseMainRepositoryIT<MaterialRepository, Mate
 	@Transactional
 	void existsByNameAndDestination() {
 		saveTestData();
-		boolean findResult = materialRepository.existsByNameAndDestinationAndHasDeletedFalse(DefaultMaterial.DUMMY_0.getName(), DefaultMaterial.DUMMY_0.getDestination());
-		boolean notFindData = materialRepository.existsByNameAndDestinationAndHasDeletedFalse(DefaultMaterial.DUMMY_1.getName(), DefaultMaterial.DUMMY_0.getDestination());
-		boolean notFindDeleted = materialRepository.existsByNameAndDestinationAndHasDeletedFalse(DefaultMaterial.DUMMY_2.getName(), DefaultMaterial.DUMMY_2.getDestination());
-		assertThat(findResult).isTrue();
-		assertThat(notFindData).isFalse();
-		assertThat(notFindDeleted).isFalse();
+		int findResult = materialRepository.countByNameAndDestinationAndHasDeletedFalse(DefaultMaterial.DUMMY_0.getName(), DefaultMaterial.DUMMY_0.getDestination());
+		int notFindData = materialRepository.countByNameAndDestinationAndHasDeletedFalse(DefaultMaterial.DUMMY_1.getName(), DefaultMaterial.DUMMY_0.getDestination());
+		int notFindDeleted = materialRepository.countByNameAndDestinationAndHasDeletedFalse(DefaultMaterial.DUMMY_2.getName(), DefaultMaterial.DUMMY_2.getDestination());
+		assertThat(findResult).isEqualTo(1);
+		assertThat(notFindData).isEqualTo(0);
+		assertThat(notFindDeleted).isEqualTo(0);
 	}
 
 	@Override

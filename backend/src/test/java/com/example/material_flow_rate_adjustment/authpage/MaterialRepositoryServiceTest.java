@@ -8,6 +8,8 @@ import java.util.Optional;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -39,15 +41,17 @@ class MaterialRepositoryServiceTest {
 		assertThatThrownBy(() -> materialRepositoryService.getMaterialSQL(0)).isInstanceOf(NotFindException.class);
 	}
 	
-	@Test
-	void findUniqueMaterial() {
-		doReturn(true).when(materialRepository).existsByNameAndDestinationAndHasDeletedFalse(any(), any());
-		assertThatThrownBy(() -> materialRepositoryService.validMaterial("dummy", "dummy")).isInstanceOf(DataBaseException.class);
+	@ParameterizedTest
+	@CsvSource({"1, false", "2, true"})
+	void findUniqueMaterial(int count, boolean hasChanged) {
+		doReturn(count).when(materialRepository).countByNameAndDestinationAndHasDeletedFalse(any(), any());
+		assertThatThrownBy(() -> materialRepositoryService.validMaterial("dummy", "dummy", hasChanged)).isInstanceOf(DataBaseException.class);
 	}
 	
-	@Test
-	void notFindUniqueMaterial() {
-		doReturn(false).when(materialRepository).existsByNameAndDestinationAndHasDeletedFalse(any(), any());
-		assertThatCode(() -> materialRepositoryService.validMaterial("dummy", "dummy")).doesNotThrowAnyException();
+	@ParameterizedTest
+	@CsvSource({"0, false", "1, true"})
+	void notFindUniqueMaterial(int count, boolean hasChanged) {
+		doReturn(count).when(materialRepository).countByNameAndDestinationAndHasDeletedFalse(any(), any());
+		assertThatCode(() -> materialRepositoryService.validMaterial("dummy", "dummy", hasChanged)).doesNotThrowAnyException();
 	}
 }

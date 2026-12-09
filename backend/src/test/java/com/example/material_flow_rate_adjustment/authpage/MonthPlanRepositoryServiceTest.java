@@ -8,6 +8,8 @@ import java.util.Optional;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -39,15 +41,17 @@ class MonthPlanRepositoryServiceTest {
 		assertThatThrownBy(() -> monthPlanRepositoryService.getMonthPlanSQL(0)).isInstanceOf(NotFindException.class);
 	}
 	
-	@Test
-	void findUniquePlan() {
-		doReturn(true).when(monthPlanRepository).existsByMaterial_IdAndYearAndMonthAndHasDeletedFalse(anyInt(), anyInt(), anyInt());
-		assertThatThrownBy(() -> monthPlanRepositoryService.validPlan(0, 0, 0)).isInstanceOf(DataBaseException.class);
+	@ParameterizedTest
+	@CsvSource({"1, false", "2, true"})
+	void findUniquePlan(int count, boolean hasChanged) {
+		doReturn(count).when(monthPlanRepository).countByMaterial_IdAndYearAndMonthAndHasDeletedFalse(anyInt(), anyInt(), anyInt());
+		assertThatThrownBy(() -> monthPlanRepositoryService.validPlan(0, 0, 0, hasChanged)).isInstanceOf(DataBaseException.class);
 	}
 	
-	@Test
-	void notFindUniquePlan() {
-		doReturn(false).when(monthPlanRepository).existsByMaterial_IdAndYearAndMonthAndHasDeletedFalse(anyInt(), anyInt(), anyInt());
-		assertThatCode(() -> monthPlanRepositoryService.validPlan(0, 0, 0)).doesNotThrowAnyException();
+	@ParameterizedTest
+	@CsvSource({"0, false", "1, true"})
+	void notFindUniquePlan(int count, boolean hasChanged) {
+		doReturn(count).when(monthPlanRepository).countByMaterial_IdAndYearAndMonthAndHasDeletedFalse(anyInt(), anyInt(), anyInt());
+		assertThatCode(() -> monthPlanRepositoryService.validPlan(0, 0, 0, hasChanged)).doesNotThrowAnyException();
 	}
 }

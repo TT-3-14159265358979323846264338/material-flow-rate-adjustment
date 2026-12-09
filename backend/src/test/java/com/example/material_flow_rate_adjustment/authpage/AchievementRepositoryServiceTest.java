@@ -9,6 +9,8 @@ import java.util.Optional;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -40,15 +42,17 @@ class AchievementRepositoryServiceTest {
 		assertThatThrownBy(() -> achievementRepositoryService.getAchievementSQL(0)).isInstanceOf(NotFindException.class);
 	}
 	
-	@Test
-	void findUniqueAchievement() {
-		doReturn(true).when(achievementRepository).existsByLotAndDateBetweenAndHasDeletedFalse(any(), any(), any());
-		assertThatThrownBy(() -> achievementRepositoryService.validAchievement("dummy", LocalDate.now())).isInstanceOf(DataBaseException.class);
+	@ParameterizedTest
+	@CsvSource({"1, false", "2, true"})
+	void findUniqueAchievement(int count, boolean hasChanged) {
+		doReturn(count).when(achievementRepository).countByLotAndDateBetweenAndHasDeletedFalse(any(), any(), any());
+		assertThatThrownBy(() -> achievementRepositoryService.validAchievement("dummy", LocalDate.now(), hasChanged)).isInstanceOf(DataBaseException.class);
 	}
 	
-	@Test
-	void notFindUniqueAchievement() {
-		doReturn(false).when(achievementRepository).existsByLotAndDateBetweenAndHasDeletedFalse(any(), any(), any());
-		assertThatCode(() -> achievementRepositoryService.validAchievement("dummy", LocalDate.now())).doesNotThrowAnyException();
+	@ParameterizedTest
+	@CsvSource({"0, false", "1, true"})
+	void notFindUniqueAchievement(int count, boolean hasChanged) {
+		doReturn(count).when(achievementRepository).countByLotAndDateBetweenAndHasDeletedFalse(any(), any(), any());
+		assertThatCode(() -> achievementRepositoryService.validAchievement("dummy", LocalDate.now(), hasChanged)).doesNotThrowAnyException();
 	}
 }

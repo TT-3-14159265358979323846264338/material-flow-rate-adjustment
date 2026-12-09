@@ -95,26 +95,26 @@ class AchievementRepositoryIT extends BaseMainRepositoryIT<AchievementRepository
 	@Transactional
 	void existsByLotAndDateBetween() {
 		saveTestData();
-		boolean findResult = achievementRepository.existsByLotAndDateBetweenAndHasDeletedFalse(
+		int findResult = achievementRepository.countByLotAndDateBetweenAndHasDeletedFalse(
 															DefaultAchievement.DUMMY_0.getLot(), 
 															DefaultAchievement.DUMMY_0.getDate(),
 															DefaultAchievement.DUMMY_0.getDate());
-		boolean notFindLot = achievementRepository.existsByLotAndDateBetweenAndHasDeletedFalse(
+		int notFindLot = achievementRepository.countByLotAndDateBetweenAndHasDeletedFalse(
 															"dummy", 
 															DefaultAchievement.DUMMY_0.getDate(),
 															DefaultAchievement.DUMMY_8.getDate());
-		boolean notFindRange = achievementRepository.existsByLotAndDateBetweenAndHasDeletedFalse(
+		int notFindRange = achievementRepository.countByLotAndDateBetweenAndHasDeletedFalse(
 															DefaultAchievement.DUMMY_0.getLot(), 
 															DefaultAchievement.DUMMY_3.getDate(),
 															DefaultAchievement.DUMMY_8.getDate());
-		boolean notFindDeleted = achievementRepository.existsByLotAndDateBetweenAndHasDeletedFalse(
+		int notFindDeleted = achievementRepository.countByLotAndDateBetweenAndHasDeletedFalse(
 															DefaultAchievement.DUMMY_7.getLot(), 
 															DefaultAchievement.DUMMY_0.getDate(),
 															DefaultAchievement.DUMMY_8.getDate());
-		assertThat(findResult).isTrue();
-		assertThat(notFindLot).isFalse();
-		assertThat(notFindRange).isFalse();
-		assertThat(notFindDeleted).isFalse();
+		assertThat(findResult).isEqualTo(1);
+		assertThat(notFindLot).isEqualTo(0);
+		assertThat(notFindRange).isEqualTo(0);
+		assertThat(notFindDeleted).isEqualTo(0);
 	}
 	
 	@Override

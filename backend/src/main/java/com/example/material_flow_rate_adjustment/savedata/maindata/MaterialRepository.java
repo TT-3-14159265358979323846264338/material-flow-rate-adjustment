@@ -4,5 +4,5 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface MaterialRepository extends BaseJpaRepository<MaterialSQL, Integer>{
-	boolean existsByNameAndDestinationAndHasDeletedFalse(String name, String destination);
+	int countByNameAndDestinationAndHasDeletedFalse(String name, String destination);
 }

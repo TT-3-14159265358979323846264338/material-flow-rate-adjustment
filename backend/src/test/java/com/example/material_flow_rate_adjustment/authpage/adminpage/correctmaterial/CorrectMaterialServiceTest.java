@@ -28,6 +28,11 @@ import com.example.material_flow_rate_adjustment.savedata.maindata.MaterialSQL;
 @ExtendWith(MockitoExtension.class)
 @MockitoSettings(strictness = Strictness.LENIENT)
 class CorrectMaterialServiceTest extends BaseCorrectServiceTest<MaterialSQL, MaterialRepository, MaterialHistorySQL, MaterialHistoryRepository>{
+	private static final String DUMMY_MATERIAL_NAME = "NN";
+	private static final String DUMMY_DESTINATION = "ND";
+	private static final BigDecimal DUMMY_BASE = new BigDecimal("20.05");
+	private static final String DUMMY_UNIT = "NU";
+	
 	@Mock
 	private MaterialRepository materialRepository;
 	
@@ -98,21 +103,21 @@ class CorrectMaterialServiceTest extends BaseCorrectServiceTest<MaterialSQL, Mat
 	
 	static MaterialSQL defaultMaterial(DefaultMaterial defaultMaterial) {
 		MaterialSQL material = defaultMaterial.getSQL();
-		ReflectionTestUtils.setField(material, "id", 5);
+		ReflectionTestUtils.setField(material, "id", DUMMY_ID);
 		return material;
 	}
 	
 	static CorrectMaterialRecord changeRecord() {
-		return new CorrectMaterialRecord("NN", "ND", new BigDecimal("20.05"), "NU", false);
+		return new CorrectMaterialRecord(DUMMY_MATERIAL_NAME, DUMMY_DESTINATION, DUMMY_BASE, DUMMY_UNIT, false);
 	}
 	
 	static MaterialSQL changeExpectedMain() {
 		return MaterialSQL.builder()
-				.id(5)
-				.name("NN")
-				.destination("ND")
-				.base(new BigDecimal("20.05"))
-				.unit("NU")
+				.id(DUMMY_ID)
+				.name(DUMMY_MATERIAL_NAME)
+				.destination(DUMMY_DESTINATION)
+				.base(DUMMY_BASE)
+				.unit(DUMMY_UNIT)
 				.hasDeleted(false)
 				.build();
 	}
@@ -132,18 +137,18 @@ class CorrectMaterialServiceTest extends BaseCorrectServiceTest<MaterialSQL, Mat
 				.targetId(correctMatterial.getId())
 				.hasDeletedOld(defaultMaterial.isHasDeleted())
 				.action(HistoryEnum.CHANGE.name())
-				.actionId(DUMMY_ID)
+				.actionId(ACCOUNT_ID)
 				.actionUser(DUMMY_ACCOUNT.getDisplayedUser())
 				.build();
 	}
 	
 	static CorrectMaterialRecord deleteRecord() {
-		return new CorrectMaterialRecord("NN", "ND", new BigDecimal("20.05"), "NU", true);
+		return new CorrectMaterialRecord(DUMMY_MATERIAL_NAME, DUMMY_DESTINATION, DUMMY_BASE, DUMMY_UNIT, true);
 	}
 	
 	static MaterialSQL deleteExpectedMain() {
 		return MaterialSQL.builder()
-				.id(5)
+				.id(DUMMY_ID)
 				.name(DefaultMaterial.DUMMY_0.getName())
 				.destination(DefaultMaterial.DUMMY_0.getDestination())
 				.base(DefaultMaterial.DUMMY_0.getBase())
@@ -159,11 +164,11 @@ class CorrectMaterialServiceTest extends BaseCorrectServiceTest<MaterialSQL, Mat
 				.oldDestination(defaultMaterial.getDestination())
 				.oldBase(defaultMaterial.getBase())
 				.oldUnit(defaultMaterial.getUnit())
-				.targetId(5)
+				.targetId(DUMMY_ID)
 				.hasDeletedOld(false)
 				.hasDeletedNew(true)
 				.action(HistoryEnum.DELETE.name())
-				.actionId(DUMMY_ID)
+				.actionId(ACCOUNT_ID)
 				.actionUser(DUMMY_ACCOUNT.getDisplayedUser())
 				.build();
 	}
@@ -174,7 +179,7 @@ class CorrectMaterialServiceTest extends BaseCorrectServiceTest<MaterialSQL, Mat
 	
 	static MaterialSQL nullableChangeExpectedMain() {
 		return MaterialSQL.builder()
-				.id(5)
+				.id(DUMMY_ID)
 				.name(DefaultMaterial.DUMMY_1.getName())
 				.destination(DefaultMaterial.DUMMY_1.getDestination())
 				.base(null)
@@ -195,7 +200,7 @@ class CorrectMaterialServiceTest extends BaseCorrectServiceTest<MaterialSQL, Mat
 				.targetId(correctMatterial.getId())
 				.hasDeletedOld(defaultMaterial.isHasDeleted())
 				.action(HistoryEnum.CHANGE.name())
-				.actionId(DUMMY_ID)
+				.actionId(ACCOUNT_ID)
 				.actionUser(DUMMY_ACCOUNT.getDisplayedUser())
 				.build();
 	}

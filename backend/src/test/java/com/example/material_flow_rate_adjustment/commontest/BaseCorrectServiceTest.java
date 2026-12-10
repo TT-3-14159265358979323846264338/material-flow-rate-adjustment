@@ -27,7 +27,8 @@ public abstract class BaseCorrectServiceTest
 HistoryEntity extends BaseHistorySQL, HistoryRepository extends JpaRepository<HistoryEntity, Integer>> {
 	protected static final DefaultAccount DUMMY_ACCOUNT = DefaultAccount.DUMMY_0;
 	protected static final String DUMMY_NAME = "dummy";
-	protected static final int DUMMY_ID = 10;
+	protected static final int ACCOUNT_ID = 10;
+	protected static final int DUMMY_ID = 5;
 	//これに@Mockつけても@InjectMocksで注入できないので、abstractで代用
 	protected abstract MainRepository mainRepository();
 	protected abstract HistoryRepository historyRepository();
@@ -53,7 +54,7 @@ HistoryEntity extends BaseHistorySQL, HistoryRepository extends JpaRepository<Hi
 	
 	protected AccountSQL defaultAccount() {
 		AccountSQL account = DUMMY_ACCOUNT.getSQL();
-		ReflectionTestUtils.setField(account, "id", DUMMY_ID);
+		ReflectionTestUtils.setField(account, "id", ACCOUNT_ID);
 		return account;
 	}
 	

@@ -35,6 +35,11 @@ import com.example.material_flow_rate_adjustment.savedata.maindata.MaterialSQL;
 @AutoConfigureMockMvc(addFilters = false)
 @ActiveProfiles("test")
 class CorrectMaterialControllerIT extends BaseControllerIT{
+	private static final String DUMMY_MATERIAL_NAME = "NN";
+	private static final String DUMMY_DESTINATION = "ND";
+	private static final BigDecimal DUMMY_BASE = new BigDecimal("20.05");
+	private static final String DUMMY_UNIT = "NU";
+	
 	@Autowired
 	private AccountRepository accountRepository;
 	
@@ -76,8 +81,7 @@ class CorrectMaterialControllerIT extends BaseControllerIT{
 		setAuthentication(accountIds.get(0), AccountRole.ADMIN);
 		mockMvcPerform(post("/api/material/" + materialId)
 						.contentType(MediaType.APPLICATION_JSON)
-						.content(body("NN", "ND", new BigDecimal("20.05"), "NU", hasDeleted)));
-		clear();
+						.content(body(DUMMY_MATERIAL_NAME, DUMMY_DESTINATION, DUMMY_BASE, DUMMY_UNIT, hasDeleted)));
 		assertSQL(materialRepository, materialId, materialFunction.apply(materialId));
 	}
 	
@@ -90,10 +94,10 @@ class CorrectMaterialControllerIT extends BaseControllerIT{
 	static MaterialSQL expectedChange(int id) {
 		return MaterialSQL.builder()
 				.id(id)
-				.name("NN")
-				.destination("ND")
-				.base(new BigDecimal("20.05"))
-				.unit("NU")
+				.name(DUMMY_MATERIAL_NAME)
+				.destination(DUMMY_DESTINATION)
+				.base(DUMMY_BASE)
+				.unit(DUMMY_UNIT)
 				.hasDeleted(false)
 				.build();
 	}
@@ -114,9 +118,9 @@ class CorrectMaterialControllerIT extends BaseControllerIT{
 	@Transactional
 	void accessRestrictions(int index, AccountRole role) throws Exception {
 		setAuthentication(accountIds.get(index), role);
-		mockMvcPerformAccessRestrictions(post("/api/material/" + materialId)
+		assertAccessRestrictions(post("/api/material/" + materialId)
 											.contentType(MediaType.APPLICATION_JSON)
-											.content(body("NN", "ND", new BigDecimal("20.05"), "NU", false)));
+											.content(body(DUMMY_MATERIAL_NAME, DUMMY_DESTINATION, DUMMY_BASE, DUMMY_UNIT, false)));
 	}
 	
 	static Stream<Arguments> roleSource(){

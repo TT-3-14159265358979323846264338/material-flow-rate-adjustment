@@ -37,6 +37,7 @@ public abstract class BaseControllerIT extends BaseManager{
 		mockMvc().perform(requestBuilder)
 			.andExpect(status().isOk())
 			.andExpect(jsonPath("$.comment").isNotEmpty());
+		clear();
 	}
 	
 	protected <T extends BaseSQL, U extends JpaRepository<T, Integer>> void assertSQL(U repository, int id, T expected) {
@@ -48,11 +49,12 @@ public abstract class BaseControllerIT extends BaseManager{
 			.isEqualTo(expected);
 	}
 	
-	protected void mockMvcPerformAccessRestrictions(RequestBuilder requestBuilder) throws Exception {
+	protected void assertAccessRestrictions(RequestBuilder requestBuilder) throws Exception {
 		assertThatThrownBy(() -> mockMvc().perform(requestBuilder)).isInstanceOf(ServletException.class);
 	}
 	
 	protected void assertValid(RequestBuilder requestBuilder) throws Exception{
-		mockMvc().perform(requestBuilder).andExpect(status().isUnprocessableContent());
+		mockMvc().perform(requestBuilder)
+			.andExpect(status().isUnprocessableContent());
 	}
 }

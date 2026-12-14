@@ -21,7 +21,7 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.example.material_flow_rate_adjustment.commontest.BaseControllerIT;
+import com.example.material_flow_rate_adjustment.commontest.BaseCorrectControllerIT;
 import com.example.material_flow_rate_adjustment.defaulttestdata.DefaultAccount;
 import com.example.material_flow_rate_adjustment.savedata.maindata.AccountRepository;
 import com.example.material_flow_rate_adjustment.savedata.maindata.AccountRole;
@@ -30,7 +30,7 @@ import com.example.material_flow_rate_adjustment.savedata.maindata.AccountSQL;
 @SpringBootTest
 @AutoConfigureMockMvc(addFilters = false)
 @ActiveProfiles("test")
-class CorrectUserControllerIT extends BaseControllerIT{
+class CorrectUserControllerIT extends BaseCorrectControllerIT{
 	private static final String DUMMY_LOGIN_USER = "NLU";
 	private static final String DUMMY_DISPLAYED_USER = "NDU";
 	private static final AccountRole DUMMY_ROLE = AccountRole.MANAGER;

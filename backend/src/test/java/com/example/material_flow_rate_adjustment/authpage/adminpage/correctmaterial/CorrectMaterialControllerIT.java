@@ -22,7 +22,7 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.example.material_flow_rate_adjustment.commontest.BaseControllerIT;
+import com.example.material_flow_rate_adjustment.commontest.BaseCorrectControllerIT;
 import com.example.material_flow_rate_adjustment.defaulttestdata.DefaultAccount;
 import com.example.material_flow_rate_adjustment.defaulttestdata.DefaultMaterial;
 import com.example.material_flow_rate_adjustment.savedata.maindata.AccountRepository;
@@ -34,7 +34,7 @@ import com.example.material_flow_rate_adjustment.savedata.maindata.MaterialSQL;
 @SpringBootTest
 @AutoConfigureMockMvc(addFilters = false)
 @ActiveProfiles("test")
-class CorrectMaterialControllerIT extends BaseControllerIT{
+class CorrectMaterialControllerIT extends BaseCorrectControllerIT{
 	private static final String DUMMY_MATERIAL_NAME = "NN";
 	private static final String DUMMY_DESTINATION = "ND";
 	private static final BigDecimal DUMMY_BASE = new BigDecimal("20.05");

@@ -1,0 +1,38 @@
+package com.example.material_flow_rate_adjustment.commontest;
+
+import static org.assertj.core.api.Assertions.*;
+
+import java.math.BigDecimal;
+import java.util.List;
+
+import org.mockito.ArgumentCaptor;
+import org.mockito.Captor;
+import org.springframework.data.domain.Sort;
+import org.springframework.test.util.ReflectionTestUtils;
+
+import com.example.material_flow_rate_adjustment.savedata.maindata.BaseSQL;
+
+public abstract class BaseGetServiceTest {
+	@Captor
+	protected ArgumentCaptor<Sort> sortCaptor;
+	
+	protected void assertSortCaptor(Sort expected) {
+		assertThat(sortCaptor.getValue()).isEqualTo(expected);
+	}
+	
+	@SuppressWarnings("unchecked")
+	protected <T extends BaseSQL> List<T> addId(T ...sql){
+		List<T> data = List.of(sql);
+		for(int i = 0; i < data.size(); i++) {
+			ReflectionTestUtils.setField(data.get(i), "id", i);
+		}
+		return data;
+	}
+	
+	protected <T> void assertRecord(T result, T expected) {
+		assertThat(result)
+			.usingRecursiveComparison()
+			.withComparatorForType(BigDecimal::compareTo, BigDecimal.class)
+			.isEqualTo(expected);
+	}
+}

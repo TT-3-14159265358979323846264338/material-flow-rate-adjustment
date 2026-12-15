@@ -28,10 +28,8 @@ public abstract class LoggerSetUp {
 	
 	@AfterEach
 	protected void tearDown() {
-		if (listAppender != null) {
-			logger.detachAppender(listAppender);
-			listAppender.stop();
-		}
+		logger.detachAppender(listAppender);
+		listAppender.stop();
 	}
 	
 	protected void assertNotEmptyErrorLog() {

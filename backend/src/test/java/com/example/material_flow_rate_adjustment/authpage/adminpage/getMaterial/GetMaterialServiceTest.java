@@ -27,19 +27,19 @@ class GetMaterialServiceTest extends BaseGetServiceTest{
 	@InjectMocks
 	private GetMaterialService getMaterialService;
 	
-	private List<MaterialSQL> material;
+	private List<MaterialSQL> materials;
 	
 	@BeforeEach
 	void setUp() {
-		material = addId(DefaultMaterial.DUMMY_0.getSQL(), DefaultMaterial.DUMMY_1.getSQL());
+		materials = addId(DefaultMaterial.DUMMY_0.getSQL(), DefaultMaterial.DUMMY_1.getSQL());
 	}
 	
 	@Test
 	void getSortMaterial() {
-		doReturn(material).when(materialRepository).findByHasDeletedFalse(sortCaptor.capture());
+		doReturn(materials).when(materialRepository).findByHasDeletedFalse(sortCaptor.capture());
 		List<Material> result = getMaterialService.getSortMaterial(defaultGetMaterialRecord());
-		assertRecord(result, expectedMaterial(material));
-		assertSortCaptor(expectedSort());
+		assertRecord(result, expectedMaterial());
+		assertCaptor(expectedSort());
 	}
 	
 	GetMaterialRecord defaultGetMaterialRecord() {
@@ -52,13 +52,13 @@ class GetMaterialServiceTest extends BaseGetServiceTest{
 	
 	@Test
 	void getMaterial() {
-		doReturn(material).when(materialRepository).findByHasDeletedFalse();
+		doReturn(materials).when(materialRepository).findByHasDeletedFalse();
 		List<Material> result = getMaterialService.getMaterial();
-		assertRecord(result, expectedMaterial(material));
+		assertRecord(result, expectedMaterial());
 	}
 	
-	List<Material> expectedMaterial(List<MaterialSQL> material){
-		return material.stream().map(this::createMaterial).toList();
+	List<Material> expectedMaterial(){
+		return materials.stream().map(this::createMaterial).toList();
 	}
 	
 	Material createMaterial(MaterialSQL material) {

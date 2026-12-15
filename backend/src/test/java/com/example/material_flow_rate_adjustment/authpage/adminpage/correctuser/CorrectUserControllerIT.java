@@ -121,7 +121,7 @@ class CorrectUserControllerIT extends BaseCorrectControllerIT{
 		setAuthentication(accounts.get(0).getId(), AccountRole.ADMIN);
 		assertValid(post("/api/user/" + accounts.get(0).getId())
 						.contentType(MediaType.APPLICATION_JSON)
-						.content(body(null, "dummy_dummy_dummy", DUMMY_ROLE, false)));
+						.content(body("", "dummy_dummy_dummy", DUMMY_ROLE, false)));
 	}
 	
 	String body(String newLoginName, String newDisplayedName, AccountRole newRole, boolean isDeleted) {

@@ -17,7 +17,7 @@ import com.example.material_flow_rate_adjustment.savedata.maindata.AccountRole;
 
 public abstract class BaseControllerIT extends BaseManager{
 	@AfterEach
-	protected void clearSecurityContext() {
+	protected void tearDown() {
 		SecurityContextHolder.clearContext();
 	}
 	

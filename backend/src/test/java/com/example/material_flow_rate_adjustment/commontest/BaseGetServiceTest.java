@@ -16,8 +16,12 @@ public abstract class BaseGetServiceTest {
 	@Captor
 	protected ArgumentCaptor<Sort> sortCaptor;
 	
-	protected void assertSortCaptor(Sort expected) {
-		assertThat(sortCaptor.getValue()).isEqualTo(expected);
+	protected void assertCaptor(Sort expected) {
+		assertCaptor(sortCaptor, expected);
+	}
+	
+	protected <T> void assertCaptor(ArgumentCaptor<T> captor, T expected) {
+		assertThat(captor.getValue()).isEqualTo(expected);
 	}
 	
 	@SuppressWarnings("unchecked")

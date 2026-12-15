@@ -133,7 +133,7 @@ class CorrectMaterialControllerIT extends BaseCorrectControllerIT{
 		setAuthentication(accountIds.get(0), AccountRole.ADMIN);
 		assertValid(post("/api/material/" + materialId)
 						.contentType(MediaType.APPLICATION_JSON)
-						.content(body("dummy_dummy_dummy", null, null, null, false)));
+						.content(body("dummy_dummy_dummy", "", BigDecimal.ZERO , "", false)));
 	}
 	
 	String body(String newName, String newDestination, BigDecimal newBase, String newUnit, boolean isDeleted) {

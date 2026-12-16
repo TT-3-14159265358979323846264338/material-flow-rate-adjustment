@@ -6,7 +6,7 @@ import lombok.AllArgsConstructor;
 
 @AllArgsConstructor
 public enum DefaultHistorySortEnum{
-	DATE("date");
+	DATE("createdDate");
 	
 	private final String target;
 	

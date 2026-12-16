@@ -11,6 +11,7 @@ import java.util.stream.IntStream;
 import java.util.stream.Stream;
 
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Sort;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.transaction.annotation.Transactional;
@@ -23,8 +24,10 @@ import com.example.material_flow_rate_adjustment.savedata.historydata.BaseHistor
 
 public abstract class BaseHistoryRepositoryIT<T extends BaseHistoryRepository<U, Integer>, U extends BaseHistorySQL, V extends BaseHistorySQLNoJoinColumn<U>> 
 extends BaseRepositoryIT<T, U>{
+	@Autowired
+	protected JdbcTemplate jdbcTemplate;
+	
 	protected abstract V[] targetEnum();
-	protected abstract JdbcTemplate jdbcTemplate();
 	
 	@Override
 	protected List<U> entity() {
@@ -49,7 +52,7 @@ extends BaseRepositoryIT<T, U>{
 		LocalDateTime maxTime = maxTime();
 		return IntStream.range(0, saveData.size())
 				.mapToObj(i -> {
-					jdbcTemplate().update(sql, Timestamp.valueOf(createDateList.get(i)), saveData.get(i).getId());
+					jdbcTemplate.update(sql, Timestamp.valueOf(createDateList.get(i)), saveData.get(i).getId());
 					return new TimeData(saveData.get(i).getId(), createDateList.get(i));
 				})
 				.filter(i -> !i.time().isBefore(minTime) && !i.time().isAfter(maxTime))

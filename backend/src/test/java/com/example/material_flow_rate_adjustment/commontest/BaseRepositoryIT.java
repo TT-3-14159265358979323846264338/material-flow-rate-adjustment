@@ -17,6 +17,6 @@ public abstract class BaseRepositoryIT<T extends JpaRepository<U, Integer>, U> e
 	}
 	
 	protected PersistenceUnitUtil unitUtil() {
-		return entityManager().getEntityManagerFactory().getPersistenceUnitUtil();
+		return entityManager.getEntityManagerFactory().getPersistenceUnitUtil();
 	}
 }

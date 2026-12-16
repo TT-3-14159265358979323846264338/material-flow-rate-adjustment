@@ -4,8 +4,6 @@ import static org.assertj.core.api.Assertions.*;
 
 import java.util.List;
 
-import jakarta.persistence.EntityManager;
-
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -27,9 +25,6 @@ class CalendarRepositoryIT extends BaseMainRepositoryIT<CalendarRepository, Cale
 	
 	@Autowired
 	private CalendarRepository calendarRepository;
-	
-	@Autowired
-	private EntityManager entityManager;
 	
 	private MaterialSQL material;
 	
@@ -116,10 +111,5 @@ class CalendarRepositoryIT extends BaseMainRepositoryIT<CalendarRepository, Cale
 	@Override
 	protected List<CalendarSQL> entity() {
 		return BaseSQLJoinColumn.getSQLList(material, DefaultCalendar.values());
-	}
-
-	@Override
-	protected EntityManager entityManager() {
-		return entityManager;
 	}
 }

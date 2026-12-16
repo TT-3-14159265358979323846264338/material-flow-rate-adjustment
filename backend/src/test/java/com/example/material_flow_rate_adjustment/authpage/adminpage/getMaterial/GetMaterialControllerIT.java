@@ -5,8 +5,6 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import java.util.List;
 import java.util.stream.Stream;
 
-import jakarta.persistence.EntityManager;
-
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -16,17 +14,13 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.test.context.ActiveProfiles;
-import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.example.material_flow_rate_adjustment.authpage.OrderSortEnum;
 import com.example.material_flow_rate_adjustment.commontest.BaseGetControllerIT;
 import com.example.material_flow_rate_adjustment.defaulttestdata.BaseSQLNoJoinColumn;
-import com.example.material_flow_rate_adjustment.defaulttestdata.DefaultAccount;
 import com.example.material_flow_rate_adjustment.defaulttestdata.DefaultMaterial;
-import com.example.material_flow_rate_adjustment.savedata.maindata.AccountRepository;
 import com.example.material_flow_rate_adjustment.savedata.maindata.AccountRole;
-import com.example.material_flow_rate_adjustment.savedata.maindata.AccountSQL;
 import com.example.material_flow_rate_adjustment.savedata.maindata.MaterialRepository;
 import com.example.material_flow_rate_adjustment.savedata.maindata.MaterialSQL;
 
@@ -35,39 +29,19 @@ import com.example.material_flow_rate_adjustment.savedata.maindata.MaterialSQL;
 @ActiveProfiles("test")
 class GetMaterialControllerIT extends BaseGetControllerIT{
 	@Autowired
-	private AccountRepository accountRepository;
-	
-	@Autowired
 	private MaterialRepository materialRepository;
 	
-	@Autowired
-	private EntityManager entityManager;
-	
-	@Autowired
-	private MockMvc mockMvc;
-	
-	private List<Integer> accountIds;
 	private List<Integer> materialIds;
-
-	@Override
-	protected EntityManager entityManager() {
-		return entityManager;
-	}
 	
 	@Override
-	protected MockMvc mockMvc() {
-		return mockMvc;
-	}
-	
 	@BeforeEach
-	void setUp() {
-		List<AccountSQL> accounts = accountRepository.saveAll(List.of(DefaultAccount.DUMMY_0.getSQL(), DefaultAccount.DUMMY_2.getSQL(), DefaultAccount.DUMMY_4.getSQL()));
+	protected void setUp() {
+		super.setUp();
 		List<MaterialSQL> materials = materialRepository.saveAll(BaseSQLNoJoinColumn.getSQLList(DefaultMaterial.values()))
 														.stream()
 														.filter(i -> !i.getHasDeleted())
 														.toList();
 		clear();
-		accountIds = accounts.stream().map(AccountSQL::getId).toList();
 		materialIds = materials.stream().map(MaterialSQL::getId).toList();
 	}
 	

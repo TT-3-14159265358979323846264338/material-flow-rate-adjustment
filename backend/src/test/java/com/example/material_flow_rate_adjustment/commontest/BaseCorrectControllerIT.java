@@ -13,7 +13,7 @@ import com.example.material_flow_rate_adjustment.savedata.maindata.BaseSQL;
 
 public abstract class BaseCorrectControllerIT extends BaseControllerIT{
 	protected void mockMvcPerform(RequestBuilder requestBuilder) throws Exception {
-		mockMvc().perform(requestBuilder)
+		mockMvc.perform(requestBuilder)
 			.andExpect(status().isOk())
 			.andExpect(jsonPath("$.comment").isNotEmpty());
 		clear();

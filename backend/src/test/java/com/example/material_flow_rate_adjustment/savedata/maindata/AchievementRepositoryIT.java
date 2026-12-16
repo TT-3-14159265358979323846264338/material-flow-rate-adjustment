@@ -5,7 +5,6 @@ import static org.assertj.core.api.Assertions.*;
 import java.util.List;
 import java.util.Optional;
 
-import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceUnitUtil;
 
 import org.junit.jupiter.api.Test;
@@ -31,9 +30,6 @@ class AchievementRepositoryIT extends BaseMainRepositoryIT<AchievementRepository
 	
 	@Autowired
 	private AchievementRepository achievementRepository;
-	
-	@Autowired
-	private EntityManager entityManager;
 	
 	private MaterialSQL material;
 	
@@ -132,10 +128,5 @@ class AchievementRepositoryIT extends BaseMainRepositoryIT<AchievementRepository
 	@Override
 	protected List<AchievementSQL> entity() {
 		return BaseSQLJoinColumn.getSQLList(plan, DefaultAchievement.values());
-	}
-
-	@Override
-	protected EntityManager entityManager() {
-		return entityManager;
 	}
 }

@@ -5,8 +5,6 @@ import static org.assertj.core.api.Assertions.*;
 import java.util.List;
 import java.util.function.Consumer;
 
-import jakarta.persistence.EntityManager;
-
 import org.assertj.core.api.ThrowingConsumer;
 import org.junit.jupiter.api.BeforeEach;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -27,9 +25,6 @@ class MonthPlanSQLIT extends BaseMainSQLIT<MonthPlanRepository, MonthPlanSQL>{
 	@Autowired
 	private MonthPlanRepository planRepository;
 	
-	@Autowired
-	private EntityManager entityManager;
-	
 	private MaterialSQL material;
 	
 	@BeforeEach
@@ -46,11 +41,6 @@ class MonthPlanSQLIT extends BaseMainSQLIT<MonthPlanRepository, MonthPlanSQL>{
 	@Override
 	protected MonthPlanSQL entity() {
 		return DefaultPlan.DUMMY_0.getSQL(material);
-	}
-
-	@Override
-	protected EntityManager entityManager() {
-		return entityManager;
 	}
 
 	@Override

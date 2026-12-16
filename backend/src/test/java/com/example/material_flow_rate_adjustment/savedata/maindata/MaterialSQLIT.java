@@ -5,8 +5,6 @@ import static org.assertj.core.api.Assertions.*;
 import java.util.List;
 import java.util.function.Consumer;
 
-import jakarta.persistence.EntityManager;
-
 import org.assertj.core.api.ThrowingConsumer;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -20,9 +18,6 @@ import com.example.material_flow_rate_adjustment.defaulttestdata.DefaultMaterial
 class MaterialSQLIT extends BaseMainSQLIT<MaterialRepository, MaterialSQL>{
 	@Autowired
 	private MaterialRepository materialRepository;
-	
-	@Autowired
-	private EntityManager entityManager;
 
 	@Override
 	protected MaterialRepository repository() {
@@ -32,11 +27,6 @@ class MaterialSQLIT extends BaseMainSQLIT<MaterialRepository, MaterialSQL>{
 	@Override
 	protected MaterialSQL entity() {
 		return DefaultMaterial.DUMMY_1.getSQL();
-	}
-
-	@Override
-	protected EntityManager entityManager() {
-		return entityManager;
 	}
 
 	@Override

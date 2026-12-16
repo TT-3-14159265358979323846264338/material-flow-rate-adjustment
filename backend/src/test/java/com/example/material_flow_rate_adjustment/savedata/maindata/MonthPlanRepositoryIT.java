@@ -6,8 +6,6 @@ import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
 
-import jakarta.persistence.EntityManager;
-
 import org.assertj.core.api.AbstractObjectAssert;
 import org.assertj.core.api.ThrowingConsumer;
 import org.junit.jupiter.api.Test;
@@ -31,9 +29,6 @@ class MonthPlanRepositoryIT extends BaseMainRepositoryIT<MonthPlanRepository, Mo
 	
 	@Autowired
 	private MonthPlanRepository planRepository;
-	
-	@Autowired
-	private EntityManager entityManager;
 	
 	private MaterialSQL material;
 	
@@ -127,10 +122,5 @@ class MonthPlanRepositoryIT extends BaseMainRepositoryIT<MonthPlanRepository, Mo
 	@Override
 	protected List<MonthPlanSQL> entity() {
 		return BaseSQLJoinColumn.getSQLList(material, DefaultPlan.values());
-	}
-
-	@Override
-	protected EntityManager entityManager() {
-		return entityManager;
 	}
 }

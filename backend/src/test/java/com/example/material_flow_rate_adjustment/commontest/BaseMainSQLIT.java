@@ -88,7 +88,7 @@ public abstract class BaseMainSQLIT<T extends JpaRepository<U, Integer>, U exten
 		int id = saveTestData().getId();
 		clear();
 		Optional<U> data = repository().findById(id);
-		PersistenceUnitUtil unitUtil = entityManager().getEntityManagerFactory().getPersistenceUnitUtil();
+		PersistenceUnitUtil unitUtil = entityManager.getEntityManagerFactory().getPersistenceUnitUtil();
 		assertThat(data)
 			.isPresent()
 			.get()
@@ -119,7 +119,7 @@ public abstract class BaseMainSQLIT<T extends JpaRepository<U, Integer>, U exten
 		clear();
 		assertThatThrownBy(() -> {
 			deleteData.repository.delete(deleteData.entity);
-			entityManager().flush();
+			entityManager.flush();
 		}).isInstanceOf(ConstraintViolationException.class);
 	}
 }

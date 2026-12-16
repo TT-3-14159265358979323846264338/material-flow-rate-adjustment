@@ -6,8 +6,6 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Stream;
 
-import jakarta.persistence.EntityManager;
-
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -25,9 +23,6 @@ import com.example.material_flow_rate_adjustment.defaulttestdata.DefaultAccount;
 class AccountRepositoryIT extends BaseMainRepositoryIT<AccountRepository, AccountSQL>{
 	@Autowired
 	private AccountRepository accountRepository;
-	
-	@Autowired
-	private EntityManager entityManager;
 	
 	@Test
 	@Transactional
@@ -116,11 +111,6 @@ class AccountRepositoryIT extends BaseMainRepositoryIT<AccountRepository, Accoun
 	@Override
 	protected List<AccountSQL> entity() {
 		return BaseSQLNoJoinColumn.getSQLList(DefaultAccount.values());
-	}
-
-	@Override
-	protected EntityManager entityManager() {
-		return entityManager;
 	}
 	
 	@Override

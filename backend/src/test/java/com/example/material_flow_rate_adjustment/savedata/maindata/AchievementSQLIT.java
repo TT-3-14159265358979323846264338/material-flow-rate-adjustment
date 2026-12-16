@@ -5,8 +5,6 @@ import static org.assertj.core.api.Assertions.*;
 import java.util.List;
 import java.util.function.Consumer;
 
-import jakarta.persistence.EntityManager;
-
 import org.assertj.core.api.ThrowingConsumer;
 import org.junit.jupiter.api.BeforeEach;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -31,9 +29,6 @@ class AchievementSQLIT extends BaseMainSQLIT<AchievementRepository, AchievementS
 	@Autowired
 	private AchievementRepository achievementRepository;
 	
-	@Autowired
-	private EntityManager entityManager;
-	
 	private MonthPlanSQL plan;
 	
 	@BeforeEach
@@ -51,11 +46,6 @@ class AchievementSQLIT extends BaseMainSQLIT<AchievementRepository, AchievementS
 	@Override
 	protected AchievementSQL entity() {
 		return DefaultAchievement.DUMMY_0.getSQL(plan);
-	}
-
-	@Override
-	protected EntityManager entityManager() {
-		return entityManager;
 	}
 	
 	@Override

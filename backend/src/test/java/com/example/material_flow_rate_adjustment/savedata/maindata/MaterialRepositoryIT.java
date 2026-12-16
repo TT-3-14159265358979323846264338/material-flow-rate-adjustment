@@ -4,8 +4,6 @@ import static org.assertj.core.api.Assertions.*;
 
 import java.util.List;
 
-import jakarta.persistence.EntityManager;
-
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -21,9 +19,6 @@ import com.example.material_flow_rate_adjustment.defaulttestdata.DefaultMaterial
 class MaterialRepositoryIT extends BaseMainRepositoryIT<MaterialRepository, MaterialSQL>{
 	@Autowired
 	private MaterialRepository materialRepository;
-	
-	@Autowired
-	private EntityManager entityManager;
 	
 	@Test
 	@Transactional
@@ -45,10 +40,5 @@ class MaterialRepositoryIT extends BaseMainRepositoryIT<MaterialRepository, Mate
 	@Override
 	protected List<MaterialSQL> entity() {
 		return BaseSQLNoJoinColumn.getSQLList(DefaultMaterial.values());
-	}
-
-	@Override
-	protected EntityManager entityManager() {
-		return entityManager;
 	}
 }

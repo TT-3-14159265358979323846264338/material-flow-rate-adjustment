@@ -2,8 +2,6 @@ package com.example.material_flow_rate_adjustment.savedata.historydata;
 
 import java.util.List;
 
-import jakarta.persistence.EntityManager;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
@@ -16,9 +14,6 @@ import com.example.material_flow_rate_adjustment.defaulttestdata.DefaultAchievem
 class AchievementHistorySQLIT extends BaseHistorySQLIT<AchievementHistoryRepository, AchievementHistorySQL>{
 	@Autowired
 	private AchievementHistoryRepository achievementHistoryRepository;
-	
-	@Autowired
-	private EntityManager entityManager;
 
 	@Override
 	protected AchievementHistoryRepository repository() {
@@ -28,11 +23,6 @@ class AchievementHistorySQLIT extends BaseHistorySQLIT<AchievementHistoryReposit
 	@Override
 	protected AchievementHistorySQL entity() {
 		return DefaultAchievementHistory.DUMMY_0.getSQL();
-	}
-
-	@Override
-	protected EntityManager entityManager() {
-		return entityManager;
 	}
 
 	@Override

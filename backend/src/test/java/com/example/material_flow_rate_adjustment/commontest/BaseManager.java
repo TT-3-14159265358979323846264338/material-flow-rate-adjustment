@@ -2,11 +2,14 @@ package com.example.material_flow_rate_adjustment.commontest;
 
 import jakarta.persistence.EntityManager;
 
+import org.springframework.beans.factory.annotation.Autowired;
+
 public abstract class BaseManager{
-	protected abstract EntityManager entityManager();
+	@Autowired
+	protected EntityManager entityManager;
 	
 	protected void clear() {
-		entityManager().flush();
-		entityManager().clear();
+		entityManager.flush();
+		entityManager.clear();
 	}
 }

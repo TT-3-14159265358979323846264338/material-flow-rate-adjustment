@@ -7,8 +7,6 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import java.util.List;
 import java.util.stream.Stream;
 
-import jakarta.persistence.EntityManager;
-
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -38,15 +36,7 @@ class LoginControllerIT extends BaseManager{
 	private PasswordEncoder passwordEncoder;
 	
 	@Autowired
-	private EntityManager entityManager;
-	
-	@Autowired
 	private MockMvc mockMvc;
-
-	@Override
-	protected EntityManager entityManager() {
-		return entityManager;
-	}
 	
 	@BeforeEach
 	void setUp() {

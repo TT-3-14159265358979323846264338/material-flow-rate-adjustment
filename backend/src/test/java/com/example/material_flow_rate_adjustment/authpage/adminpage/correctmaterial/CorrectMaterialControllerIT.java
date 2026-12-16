@@ -3,11 +3,8 @@ package com.example.material_flow_rate_adjustment.authpage.adminpage.correctmate
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 
 import java.math.BigDecimal;
-import java.util.List;
 import java.util.function.IntFunction;
 import java.util.stream.Stream;
-
-import jakarta.persistence.EntityManager;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -19,15 +16,11 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.ActiveProfiles;
-import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.example.material_flow_rate_adjustment.commontest.BaseCorrectControllerIT;
-import com.example.material_flow_rate_adjustment.defaulttestdata.DefaultAccount;
 import com.example.material_flow_rate_adjustment.defaulttestdata.DefaultMaterial;
-import com.example.material_flow_rate_adjustment.savedata.maindata.AccountRepository;
 import com.example.material_flow_rate_adjustment.savedata.maindata.AccountRole;
-import com.example.material_flow_rate_adjustment.savedata.maindata.AccountSQL;
 import com.example.material_flow_rate_adjustment.savedata.maindata.MaterialRepository;
 import com.example.material_flow_rate_adjustment.savedata.maindata.MaterialSQL;
 
@@ -41,36 +34,16 @@ class CorrectMaterialControllerIT extends BaseCorrectControllerIT{
 	private static final String DUMMY_UNIT = "NU";
 	
 	@Autowired
-	private AccountRepository accountRepository;
-	
-	@Autowired
 	private MaterialRepository materialRepository;
 	
-	@Autowired
-	private EntityManager entityManager;
-	
-	@Autowired
-	private MockMvc mockMvc;
-	
-	private List<Integer> accountIds;
 	private Integer materialId;
-
-	@Override
-	protected EntityManager entityManager() {
-		return entityManager;
-	}
 	
 	@Override
-	protected MockMvc mockMvc(){
-		return mockMvc;
-	}
-	
 	@BeforeEach
-	void setUp() {
-		List<AccountSQL> accounts = accountRepository.saveAll(List.of(DefaultAccount.DUMMY_0.getSQL(), DefaultAccount.DUMMY_2.getSQL(), DefaultAccount.DUMMY_4.getSQL()));
+	protected void setUp() {
+		super.setUp();
 		MaterialSQL material = materialRepository.save(DefaultMaterial.DUMMY_0.getSQL());
 		clear();
-		accountIds = accounts.stream().map(AccountSQL::getId).toList();
 		materialId = material.getId();
 	}
 	

@@ -6,8 +6,6 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.function.Consumer;
 
-import jakarta.persistence.EntityManager;
-
 import org.assertj.core.api.ThrowingConsumer;
 import org.junit.jupiter.api.BeforeEach;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -28,9 +26,6 @@ class CalendarSQLIT extends BaseMainSQLIT<CalendarRepository, CalendarSQL>{
 	@Autowired
 	private CalendarRepository calendarRepository;
 	
-	@Autowired
-	private EntityManager entityManager;
-	
 	private MaterialSQL material;
 	
 	@BeforeEach
@@ -47,11 +42,6 @@ class CalendarSQLIT extends BaseMainSQLIT<CalendarRepository, CalendarSQL>{
 	@Override
 	protected CalendarSQL entity() {
 		return DefaultCalendar.DUMMY_0.getSQL(material);
-	}
-
-	@Override
-	protected EntityManager entityManager() {
-		return entityManager;
 	}
 
 	@Override

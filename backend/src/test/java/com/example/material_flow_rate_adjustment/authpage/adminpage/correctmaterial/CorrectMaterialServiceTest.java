@@ -59,7 +59,7 @@ class CorrectMaterialServiceTest extends BaseCorrectServiceTest<MaterialSQL, Mat
 	@MethodSource("notCorrectSource")
 	void notCorrectMaterial(MaterialSQL material, CorrectMaterialRecord data) {
 		doReturn(material).when(materialRepositoryService).getMaterialSQL(0);
-		assertNotChange(() -> correctMaterialService.correctMaterial(0, data, DUMMY_NAME));
+		assertNotChange(() -> correctMaterialService.correctMaterial(0, data, DUMMY_LOGIN_ID));
 	}
 	
 	static Stream<Arguments> notCorrectSource(){
@@ -89,7 +89,7 @@ class CorrectMaterialServiceTest extends BaseCorrectServiceTest<MaterialSQL, Mat
 	@MethodSource("correctSource")
 	void correctMaterial(MaterialSQL material, CorrectMaterialRecord data, MaterialSQL expectedMain, MaterialHistorySQL expectedHistory) {
 		doReturn(material).when(materialRepositoryService).getMaterialSQL(0);
-		String result = correctMaterialService.correctMaterial(0, data, DUMMY_NAME);
+		String result = correctMaterialService.correctMaterial(0, data, DUMMY_LOGIN_ID);
 		assertComment(result);
 		assertCaptor(expectedMain, expectedHistory);
 	}

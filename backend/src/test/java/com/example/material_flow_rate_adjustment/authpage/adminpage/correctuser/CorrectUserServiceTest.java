@@ -55,7 +55,7 @@ class CorrectUserServiceTest extends BaseCorrectServiceTest<AccountSQL, AccountR
 	@MethodSource("notCorrectSource")
 	void notCorrectUser(AccountSQL account, CorrectUserRecord data) {
 		doReturn(account).when(accountRepositoryService).getAccountSQL(0);
-		assertNotChange(() -> correctUserService.correctUser(0, data, DUMMY_NAME));
+		assertNotChange(() -> correctUserService.correctUser(0, data, DUMMY_LOGIN_ID));
 	}
 	
 	static Stream<Arguments> notCorrectSource(){
@@ -99,7 +99,7 @@ class CorrectUserServiceTest extends BaseCorrectServiceTest<AccountSQL, AccountR
 	void notCorrectFinalAdmin(CorrectUserRecord data) {
 		doReturn(defaultAccount()).when(accountRepositoryService).getAccountSQL(0);
 		doReturn((long) 1).when(accountRepository).countByRoleAndHasDeletedFalse(any());
-		assertThatThrownBy(() -> correctUserService.correctUser(0, data, DUMMY_NAME)).isInstanceOf(DataBaseException.class);
+		assertThatThrownBy(() -> correctUserService.correctUser(0, data, DUMMY_LOGIN_ID)).isInstanceOf(DataBaseException.class);
 	}
 	
 	static Stream<Arguments> finalAdmintSource(){
@@ -120,7 +120,7 @@ class CorrectUserServiceTest extends BaseCorrectServiceTest<AccountSQL, AccountR
 	void correctUser(AccountSQL account, CorrectUserRecord data, AccountSQL expectedAccount, AccountHistorySQL expectedHistory, long count) {
 		doReturn(account).when(accountRepositoryService).getAccountSQL(0);
 		doReturn(count).when(accountRepository).countByRoleAndHasDeletedFalse(AccountRole.ADMIN);
-		String result = correctUserService.correctUser(0, data, DUMMY_NAME);
+		String result = correctUserService.correctUser(0, data, DUMMY_LOGIN_ID);
 		assertComment(result);
 		assertCaptor(expectedAccount, expectedHistory);
 	}

@@ -5,6 +5,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import java.math.BigDecimal;
 import java.util.Comparator;
+import java.util.List;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.test.web.servlet.RequestBuilder;
@@ -24,6 +25,17 @@ public abstract class BaseCorrectControllerIT extends BaseControllerIT{
 		assertThat(resultMaterial)
 			.usingRecursiveComparison()
 			.ignoringFields("updatedDate", "createdDate")
+			.withComparatorForType(Comparator.nullsFirst(BigDecimal::compareTo), BigDecimal.class)
+			.isEqualTo(expected);
+	}
+	
+	protected <T extends BaseSQL, U extends JpaRepository<T, Integer>> void assertSQL(U repository, T expected) {
+		List<T> resultMaterial = repository.findAll();
+		assertThat(resultMaterial)
+			.hasSize(1)
+			.first()
+			.usingRecursiveComparison()
+			.ignoringFields("id", "updatedDate", "createdDate")
 			.withComparatorForType(Comparator.nullsFirst(BigDecimal::compareTo), BigDecimal.class)
 			.isEqualTo(expected);
 	}

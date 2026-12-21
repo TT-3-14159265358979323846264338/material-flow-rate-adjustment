@@ -56,6 +56,9 @@ public class CorrectCalendarService {
 	Calendar createCalendar(CalendarRecord newCalendar, CalendarSQL targetCalendar) {
 		HolidayType oldHolidayType = targetCalendar.getType();
 		boolean oldHasDeleted = targetCalendar.getHasDeleted();
+		if(isWorking(newCalendar) && oldHasDeleted) {
+			return null;
+		}
 		if(newCalendar.code().equals(oldHolidayType) && !oldHasDeleted) {
 			return null;
 		}

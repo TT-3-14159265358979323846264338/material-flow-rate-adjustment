@@ -13,7 +13,7 @@ import org.mockito.junit.jupiter.MockitoSettings;
 import org.mockito.quality.Strictness;
 
 import com.example.material_flow_rate_adjustment.authpage.MaterialRepositoryService;
-import com.example.material_flow_rate_adjustment.commontest.BaseCorrectServiceTest;
+import com.example.material_flow_rate_adjustment.commontest.BaseSingleCorrectServiceTest;
 import com.example.material_flow_rate_adjustment.defaulttestdata.DefaultAccount;
 import com.example.material_flow_rate_adjustment.errorhandling.SentenceException;
 import com.example.material_flow_rate_adjustment.savedata.historydata.HistoryEnum;
@@ -25,7 +25,7 @@ import com.example.material_flow_rate_adjustment.scheduledtask.CreateAllDefaultC
 
 @ExtendWith(MockitoExtension.class)
 @MockitoSettings(strictness = Strictness.LENIENT)
-class NewMaterialServiceTest extends BaseCorrectServiceTest<MaterialSQL, MaterialRepository, MaterialHistorySQL, MaterialHistoryRepository>{
+class NewMaterialServiceTest extends BaseSingleCorrectServiceTest<MaterialSQL, MaterialRepository, MaterialHistorySQL, MaterialHistoryRepository>{
 	private static final String DUMMY_MATERIAL_NAME = "NN";
 	private static final String DUMMY_DESTINATION = "ND";
 	private static final BigDecimal DUMMY_BASE = new BigDecimal("20.05");

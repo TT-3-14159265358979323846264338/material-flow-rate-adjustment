@@ -17,7 +17,7 @@ import org.mockito.quality.Strictness;
 import org.springframework.test.util.ReflectionTestUtils;
 
 import com.example.material_flow_rate_adjustment.authpage.MaterialRepositoryService;
-import com.example.material_flow_rate_adjustment.commontest.BaseCorrectServiceTest;
+import com.example.material_flow_rate_adjustment.commontest.BaseSingleCorrectServiceTest;
 import com.example.material_flow_rate_adjustment.defaulttestdata.DefaultMaterial;
 import com.example.material_flow_rate_adjustment.savedata.historydata.HistoryEnum;
 import com.example.material_flow_rate_adjustment.savedata.historydata.MaterialHistoryRepository;
@@ -27,7 +27,7 @@ import com.example.material_flow_rate_adjustment.savedata.maindata.MaterialSQL;
 
 @ExtendWith(MockitoExtension.class)
 @MockitoSettings(strictness = Strictness.LENIENT)
-class CorrectMaterialServiceTest extends BaseCorrectServiceTest<MaterialSQL, MaterialRepository, MaterialHistorySQL, MaterialHistoryRepository>{
+class CorrectMaterialServiceTest extends BaseSingleCorrectServiceTest<MaterialSQL, MaterialRepository, MaterialHistorySQL, MaterialHistoryRepository>{
 	private static final String DUMMY_MATERIAL_NAME = "NN";
 	private static final String DUMMY_DESTINATION = "ND";
 	private static final BigDecimal DUMMY_BASE = new BigDecimal("20.05");

@@ -14,7 +14,7 @@ import org.mockito.junit.jupiter.MockitoSettings;
 import org.mockito.quality.Strictness;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
-import com.example.material_flow_rate_adjustment.commontest.BaseCorrectServiceTest;
+import com.example.material_flow_rate_adjustment.commontest.BaseSingleCorrectServiceTest;
 import com.example.material_flow_rate_adjustment.defaulttestdata.DefaultAccount;
 import com.example.material_flow_rate_adjustment.errorhandling.SentenceException;
 import com.example.material_flow_rate_adjustment.savedata.historydata.AccountHistoryRepository;
@@ -26,7 +26,7 @@ import com.example.material_flow_rate_adjustment.savedata.maindata.AccountSQL;
 
 @ExtendWith(MockitoExtension.class)
 @MockitoSettings(strictness = Strictness.LENIENT)
-class NewUserServiceTest extends BaseCorrectServiceTest<AccountSQL, AccountRepository, AccountHistorySQL, AccountHistoryRepository>{
+class NewUserServiceTest extends BaseSingleCorrectServiceTest<AccountSQL, AccountRepository, AccountHistorySQL, AccountHistoryRepository>{
 	private static final String DUMMY_LOGIN_USER = "NLU";
 	private static final String DUMMY_DISPLAYED_USER = "NDU";
 	private static final String DUMMY_PASS = "NP";

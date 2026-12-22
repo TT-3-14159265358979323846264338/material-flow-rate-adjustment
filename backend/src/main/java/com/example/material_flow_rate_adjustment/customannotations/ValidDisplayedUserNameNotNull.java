@@ -8,9 +8,9 @@ import java.lang.annotation.Target;
 
 import jakarta.validation.Constraint;
 import jakarta.validation.Payload;
-import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotBlank;
 
-@NotNull(message = "表示用ユーザー名は必須入力です")
+@NotBlank(message = "表示用ユーザー名は必須入力です")
 @ValidDisplayedUserNameNullable
 @Documented
 @Constraint(validatedBy = {})

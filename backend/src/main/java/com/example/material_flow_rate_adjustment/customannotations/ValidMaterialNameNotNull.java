@@ -9,9 +9,9 @@ import java.lang.annotation.Target;
 
 import jakarta.validation.Constraint;
 import jakarta.validation.Payload;
-import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotBlank;
 
-@NotNull(message = "製品名は必須入力です")
+@NotBlank(message = "製品名は必須入力です")
 @ValidMaterialNameNullable
 @Documented
 @Constraint(validatedBy = {})

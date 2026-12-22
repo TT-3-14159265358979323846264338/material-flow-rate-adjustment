@@ -8,9 +8,9 @@ import java.lang.annotation.Target;
 
 import jakarta.validation.Constraint;
 import jakarta.validation.Payload;
-import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotBlank;
 
-@NotNull(message = "納入単位は必須入力です")
+@NotBlank(message = "納入単位は必須入力です")
 @ValidMaterialUnitNullable
 @Documented
 @Constraint(validatedBy = {})

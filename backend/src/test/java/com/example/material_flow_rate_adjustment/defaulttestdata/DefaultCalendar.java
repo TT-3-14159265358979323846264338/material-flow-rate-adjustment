@@ -40,11 +40,15 @@ public enum DefaultCalendar implements BaseSQLJoinColumn<CalendarSQL, MaterialSQ
 		return MONTH.atDay(day);
 	}
 	
+	public LocalDate getDate() {
+		return MONTH.atDay(day);
+	}
+	
 	@Override
 	public CalendarSQL getSQL(MaterialSQL material) {
 		return CalendarSQL.builder()
 				.material(material)
-				.holiday(MONTH.atDay(day))
+				.holiday(getDate())
 				.type(type)
 				.hasDeleted(hasDeleted)
 				.build();

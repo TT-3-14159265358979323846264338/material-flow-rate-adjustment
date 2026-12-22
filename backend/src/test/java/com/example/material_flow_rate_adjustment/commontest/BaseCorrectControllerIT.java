@@ -25,6 +25,7 @@ public abstract class BaseCorrectControllerIT extends BaseControllerIT{
 		assertThat(resultMaterial)
 			.usingRecursiveComparison()
 			.ignoringFields("updatedDate", "createdDate")
+			.ignoringFieldsMatchingRegexes(".*\\$\\$_hibernate_interceptor")
 			.withComparatorForType(Comparator.nullsFirst(BigDecimal::compareTo), BigDecimal.class)
 			.isEqualTo(expected);
 	}
@@ -36,6 +37,7 @@ public abstract class BaseCorrectControllerIT extends BaseControllerIT{
 			.first()
 			.usingRecursiveComparison()
 			.ignoringFields("id", "updatedDate", "createdDate")
+			.ignoringFieldsMatchingRegexes(".*\\$\\$_hibernate_interceptor")
 			.withComparatorForType(Comparator.nullsFirst(BigDecimal::compareTo), BigDecimal.class)
 			.isEqualTo(expected);
 	}

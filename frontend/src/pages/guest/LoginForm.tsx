@@ -4,7 +4,7 @@ import axios from 'axios';
 import LoginButton from './components/LoginButton';
 import PasswordInput from './components/PasswordInput';
 import UserInput from './components/UserInput';
-import { onlyHalfWidthAlphanumericCharacters, onlyHalfWidthCharacters } from '../utils/characterLimit';
+import { onlyHalfWidthAlphanumericCharacters } from '../utils/characterLimit';
 
 const LoginForm = () => {
   const {user, setUser, password, setPassword, handleSubmit} = useLogin();
@@ -26,7 +26,7 @@ const LoginForm = () => {
         />
         <PasswordInput
           value={password}
-          onChange={(e) => setPassword(onlyHalfWidthCharacters(e.target.value))}
+          onChange={(e) => setPassword(onlyHalfWidthAlphanumericCharacters(e.target.value))}
         />
         <LoginButton>ログイン</LoginButton>
       </form>

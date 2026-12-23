@@ -11,7 +11,7 @@ import lombok.Getter;
 @Getter
 public enum DefaultMaterial implements BaseSQLNoJoinColumn<MaterialSQL>{
 	DUMMY_0("name0", "desti0", null, "g", false),
-	DUMMY_1("name1", "desti1", new BigDecimal("1.05"), "kg", false),
+	DUMMY_1("name1", "desti1", new BigDecimal("2.05"), "kg", false),
 	DUMMY_2("name2", "desti2", new BigDecimal("100"), "個", true);
 	
 	private final String name;

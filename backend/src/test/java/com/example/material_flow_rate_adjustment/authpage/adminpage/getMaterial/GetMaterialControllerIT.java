@@ -84,6 +84,6 @@ class GetMaterialControllerIT extends BaseGetControllerIT{
 		setAuthentication(accountIds.get(0), AccountRole.ADMIN);
 		assertValid(get("/api/material")
 						.param("order", "")
-						.param("target", MaterialSortEnum.ID.name()));
+						.param("target", ""));
 	}
 }

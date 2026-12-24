@@ -28,9 +28,14 @@ public abstract class BaseGetServiceTest {
 	protected <T extends BaseSQL> List<T> addId(T ...sql){
 		List<T> data = List.of(sql);
 		for(int i = 0; i < data.size(); i++) {
-			ReflectionTestUtils.setField(data.get(i), "id", i);
+			addId(data.get(i), i);
 		}
 		return data;
+	}
+	
+	protected <T extends BaseSQL> T addId(T sql, int id) {
+		ReflectionTestUtils.setField(sql, "id", id);
+		return sql;
 	}
 	
 	protected <T> void assertRecord(T result, T expected) {

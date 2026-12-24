@@ -60,10 +60,10 @@ class GetUserControllerIT extends BaseGetControllerIT{
 	void validBody() throws Exception {
 		setAuthentication(accountIds.get(0), AccountRole.ADMIN);
 		assertValid(get("/api/user")
-						.param("isAdmin", "true")
-						.param("isUser", "true")
-						.param("isManager", "true")
+						.param("isAdmin", "")
+						.param("isUser", "")
+						.param("isManager", "")
 						.param("order", "")
-						.param("target", MaterialSortEnum.ID.name()));
+						.param("target", ""));
 	}
 }

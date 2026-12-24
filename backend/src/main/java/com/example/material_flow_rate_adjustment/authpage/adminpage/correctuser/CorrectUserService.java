@@ -26,6 +26,8 @@ public class CorrectUserService {
 	public String correctUser(int id, CorrectUserRecord data, String loginUser) {
 		AccountSQL targetAccount = accountRepositoryService.getAccountSQL(id);
 		AccountSQL loginAccount = accountRepositoryService.getAccountSQL(loginUser);
+		IO.println(targetAccount);
+		IO.println(loginAccount);
 		AccountHistorySQL newHistory = createHistorySQL(targetAccount);
 		if(data.isDeleted()) {
 			delete(targetAccount, loginAccount, newHistory);

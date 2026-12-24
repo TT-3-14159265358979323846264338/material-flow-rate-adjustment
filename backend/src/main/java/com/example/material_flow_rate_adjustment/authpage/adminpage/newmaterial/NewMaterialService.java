@@ -54,7 +54,6 @@ public class NewMaterialService {
 				.newName(newMaterial.getName())
 				.newDestination(newMaterial.getDestination())
 				.newBase(newMaterial.getBase())
-				.newBase(newMaterial.getBase())
 				.newUnit(newMaterial.getUnit())
 				.action(HistoryEnum.CREATE.name())
 				.actionId(account.getId())

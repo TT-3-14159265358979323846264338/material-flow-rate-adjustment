@@ -8,8 +8,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.example.material_flow_rate_adjustment.authpage.TransformService;
-import com.example.material_flow_rate_adjustment.authpage.adminpage.getMaterial.GetMaterialService;
-import com.example.material_flow_rate_adjustment.authpage.adminpage.getMaterial.GetMaterialService.Material;
+import com.example.material_flow_rate_adjustment.authpage.adminpage.getmaterial.GetMaterialService;
+import com.example.material_flow_rate_adjustment.authpage.adminpage.getmaterial.GetMaterialService.Material;
 import com.example.material_flow_rate_adjustment.errorhandling.NotFindException;
 import com.example.material_flow_rate_adjustment.savedata.maindata.MonthPlanRepository;
 import com.example.material_flow_rate_adjustment.savedata.maindata.MonthPlanSQL;

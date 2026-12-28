@@ -14,7 +14,7 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.example.material_flow_rate_adjustment.authpage.OrderSortEnum;
-import com.example.material_flow_rate_adjustment.authpage.adminpage.getMaterial.MaterialSortEnum;
+import com.example.material_flow_rate_adjustment.authpage.adminpage.getmaterial.MaterialSortEnum;
 import com.example.material_flow_rate_adjustment.commontest.BaseGetControllerIT;
 import com.example.material_flow_rate_adjustment.savedata.maindata.AccountRole;
 
